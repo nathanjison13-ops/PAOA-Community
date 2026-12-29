@@ -64,7 +64,7 @@
       baseLayer.width = canvas.width;
       baseLayer.height = canvas.height;
       baseContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      baseContext.fillStyle = '#101827';
+      baseContext.fillStyle = '#26384f';
       baseContext.fillRect(0, 0, width, height);
 
       const cell = 38;
@@ -74,7 +74,7 @@
         for (let column = 0; column < pixelColumns; column++) {
           const seed = (column * 92821 + row * 68917 + column * row * 31) % 101;
           if (seed < 7) {
-            baseContext.globalAlpha = 0.17 + (seed % 4) * 0.035;
+            baseContext.globalAlpha = 0.23 + (seed % 4) * 0.035;
             baseContext.fillStyle = seed % 2 ? '#9daeff' : '#8bd9b5';
             baseContext.fillRect(column * cell + 7 + (seed % 9), row * cell + 8 + (seed % 11), 2 + (seed % 2), 2 + (seed % 2));
           }
@@ -83,7 +83,7 @@
       const markers = ['{ }', '</>', '0x', '::', '[]', '=>'];
       baseContext.font = '11px "DM Mono", monospace';
       markers.forEach((marker, index) => {
-        baseContext.globalAlpha = 0.23;
+        baseContext.globalAlpha = 0.34;
         baseContext.fillStyle = colors[index % colors.length];
         baseContext.fillText(marker, 42 + ((index * 173) % Math.max(1, width - 70)), 100 + ((index * 137) % Math.max(1, height - 120)));
       });
@@ -165,13 +165,13 @@
         context.globalAlpha = 0.34;
         context.fillStyle = '#65728a';
         context.fillText('>', slot.x - 12, slot.y);
-        context.globalAlpha = 0.36;
+        context.globalAlpha = 0.58;
         context.fillStyle = slot.color;
         context.fillText(typedText, slot.x, slot.y, slot.width);
 
         if (visibleCharacters < slot.text.length) {
           const caretX = slot.x + context.measureText(typedText).width + 2;
-          context.globalAlpha = 0.48;
+          context.globalAlpha = 0.68;
           context.fillStyle = '#bac7ff';
           context.fillRect(caretX, slot.y - 5, 1, 10);
         }
