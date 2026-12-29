@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229-4">
+  <link rel="stylesheet" href="styles.css?v=20261229-5">
 </head>
 <body>
   <canvas id="codeBackdrop" aria-hidden="true"></canvas>
@@ -46,83 +46,51 @@
       <div class="hero-scroll" aria-hidden="true"><span></span> EXPLORE</div>
     </section>
 
-    <section class="compare-section" id="compare" aria-labelledby="compareTitle">
-      <div class="section-topline"><span>01 / SIDE BY SIDE</span><span>INTERACTIVE COMPARISON</span></div>
-      <div class="section-heading">
-        <h2 id="compareTitle">Before <span>/</span> After</h2>
-        <p>Move the divider to compare both sides.</p>
-      </div>
 
-      <div class="comparison" id="comparison" style="--split:50%">
-        <div class="compare-pane after-pane" aria-hidden="true">
-          <div class="pane-content after-content">
-            <div class="state-heading"><span class="state-name"><i class="state-dot after-dot"></i> AFTER</span><span class="state-number">02</span></div>
-            <div class="editor-window after-editor">
-              <div class="editor-bar"><span class="editor-lights"><i></i><i></i><i></i></span><span>solution.cpp</span><span class="editor-state">READY</span></div>
-              <pre><span class="line-number">01</span> <span class="syntax-keyword">class</span> <span class="syntax-type">Project</span> {
-<span class="line-number">02</span>   <span class="syntax-keyword">public:</span>
-<span class="line-number">03</span>     <span class="syntax-type">void</span> <span class="syntax-function">build</span>() {
-<span class="line-number">04</span>       <span class="syntax-function">shareIdeas</span>();
-<span class="line-number">05</span>       <span class="syntax-function">solveTogether</span>();
-<span class="line-number">06</span>     }
-<span class="line-number">07</span> };</pre>
-              <div class="editor-footer"><span><i class="footer-status"></i> BUILD SUCCEEDED</span><span>0 ERRORS</span></div>
-            </div>
-            <p class="pane-note">Fresh perspectives. Shared progress.</p>
-          </div>
+    <section class="pixel-section" id="community" aria-labelledby="pixelTitle">
+      <div class="section-topline reveal"><span>01 / COMMUNITY</span><span>PAOA PIXEL TERMINAL</span></div>
+      <div class="pixel-layout">
+        <div class="pixel-copy reveal">
+          <p class="pixel-kicker"><span class="status-dot"></span> CONNECT / CREATE / COLLABORATE</p>
+          <h2 id="pixelTitle">A place to <span>build</span> together.</h2>
+          <p class="pixel-description">Ideas become projects when developers share what they know. Step into the PAOA community and make something real.</p>
+          <div class="pixel-meta"><span>01 <i></i> CODE</span><span>02 <i></i> SHARE</span><span>03 <i></i> BUILD</span></div>
         </div>
 
-        <div class="compare-pane before-pane" aria-hidden="true">
-          <div class="pane-content before-content">
-            <div class="state-heading"><span class="state-name"><i class="state-dot before-dot"></i> BEFORE</span><span class="state-number">01</span></div>
-            <div class="editor-window before-editor">
-              <div class="editor-bar"><span class="editor-lights"><i></i><i></i><i></i></span><span>project.cpp</span><span class="editor-state">WORKING</span></div>
-              <pre><span class="line-number">01</span> <span class="syntax-keyword">class</span> <span class="syntax-type">Project</span> {
-<span class="line-number">02</span>   <span class="syntax-keyword">public:</span>
-<span class="line-number">03</span>     <span class="syntax-type">void</span> <span class="syntax-function">build</span>() {
-<span class="line-number">04</span>       <span class="syntax-comment">// stuck here...</span>
-<span class="line-number">05</span>       <span class="syntax-error">???</span>
-<span class="line-number">06</span>     }
-<span class="line-number">07</span> };</pre>
-              <div class="editor-footer"><span><i class="footer-warning"></i> NEEDS REVIEW</span><span>1 ISSUE</span></div>
-            </div>
-            <p class="pane-note">One blocker. Solving it alone.</p>
+        <div class="pixel-stage reveal" id="pixelStage" aria-label="Layered pixel-art PAOA terminal scene">
+          <div class="pixel-stage-grid" aria-hidden="true"></div>
+          <div class="pixel-glow pixel-glow-one pixel-art-layer" data-depth="1" aria-hidden="true"></div>
+          <div class="pixel-glow pixel-glow-two pixel-art-layer" data-depth="2" aria-hidden="true"></div>
+          <span class="pixel-float pixel-float-left pixel-art-layer" data-depth="3" aria-hidden="true">{ }</span>
+          <span class="pixel-float pixel-float-right pixel-art-layer" data-depth="2" aria-hidden="true">&lt;/&gt;</span>
+          <span class="pixel-scene-label pixel-art-layer" data-depth="1" aria-hidden="true">PIXEL MODE / ON</span>
+          <div class="pixel-mascot-wrap pixel-art-layer" data-depth="4" aria-hidden="true">
+            <div class="pixel-mascot" id="pixelMascot"></div>
+            <span class="mascot-shadow"></span>
           </div>
+          <div class="pixel-console pixel-art-layer" data-depth="5">
+            <div class="pixel-console-top"><span><i></i><i></i><i></i></span><span>PAOA_TERMINAL</span><span class="console-live">LIVE</span></div>
+            <pre id="asciiArt" aria-label="PAOA terminal status">$ connect --community
+&gt; code(); create(); share();
+&gt; status: ready to build_<span class="terminal-caret" aria-hidden="true"></span></pre>
+          </div>
+          <span class="pixel-coordinate" aria-hidden="true">14° 24' N / 120° 52' E</span>
         </div>
-
-        <div class="compare-divider" aria-hidden="true"><span class="compare-handle"><svg viewBox="0 0 24 24"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M3 12h18"/></svg></span></div>
-        <p class="sr-only" id="comparisonDescription">Before: the example project is unfinished and has an unresolved placeholder. After: the example includes shareIdeas and solveTogether calls and shows a successful build. Use the slider to reveal each side.</p>
-        <input id="compareSlider" class="compare-slider" type="range" min="0" max="100" value="50" step="1" aria-label="Slide to compare before and after" aria-describedby="comparisonDescription" aria-valuetext="Before 50 percent, after 50 percent">
       </div>
 
-      <div class="comparison-legend"><span>BEFORE <b>01</b></span><span class="drag-hint"><span class="drag-icon">↔</span> DRAG TO COMPARE</span><span>AFTER <b>02</b></span></div>
-    </section>
-
-    <section class="ascii-section" id="ascii" aria-label="PAOA terminal">
-      <div class="section-topline"><span>02 / COMMUNITY</span><span>PAOA TERMINAL</span></div>
-      <pre id="asciiArt" aria-label="Animated ASCII computer">       .---------------------------.
-       |        PAOA ONLINE         |
-       |       CODE / CREATE        |
-       |       SHARE / BUILD        |
-       '-------------+-------------'
-                     |
-                _____|_____
-               |  _     _  |
-               | | |   | | |
-               | |_______| |
-               |___________|
-                   /_____\\</pre>
-      <div class="terminal-caption"><span class="terminal-pulse"></span> COMMUNITY CONNECTION <span class="caption-divider">/</span> OPEN INVITATION</div>
-      <a class="discord-button ending-button" id="finalDiscordLink" role="button" tabindex="0" aria-disabled="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 6.5a16 16 0 0 0-4-1.3l-.5 1a14 14 0 0 0-6 0l-.5-1a16 16 0 0 0-4 1.3C2 10.2 1.3 13.8 1.7 17.4a16 16 0 0 0 5 2.5l1.1-1.7-1.7-.8.4-.3a11 11 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16 16 0 0 0 5-2.5c.5-4.2-.7-7.7-2.8-10.9ZM8.8 14.8c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Zm6.4 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Z"/></svg>
-        <span>Join the Discord</span><span class="button-arrow" aria-hidden="true">↗</span>
-      </a>
+      <div class="pixel-bottom reveal">
+        <div><span class="terminal-pulse"></span> COMMUNITY CONNECTION <span class="caption-divider">/</span> OPEN INVITATION</div>
+        <a class="discord-button ending-button" id="finalDiscordLink" role="button" tabindex="0" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 6.5a16 16 0 0 0-4-1.3l-.5 1a14 14 0 0 0-6 0l-.5-1a16 16 0 0 0-4 1.3C2 10.2 1.3 13.8 1.7 17.4a16 16 0 0 0 5 2.5l1.1-1.7-1.7-.8.4-.3a11 11 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16 16 0 0 0 5-2.5c.5-4.2-.7-7.7-2.8-10.9ZM8.8 14.8c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Zm6.4 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Z"/></svg>
+          <span>Join the Discord</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
   </main>
 
   <footer><span>PAOA<span class="footer-dot">.</span></span><span>BUILT BY DEVELOPERS. OPEN TO DEVELOPERS.</span></footer>
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
   <script src="config.js?v=20261229-3"></script>
-  <script src="script.js?v=20261229-3"></script>
+  <script src="script.js?v=20261229-4"></script>
 </body>
 </html>

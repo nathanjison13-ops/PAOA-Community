@@ -242,104 +242,73 @@
   }
 
 
-  // Match the phone appearance setting. If the device exposes no preference,
-  // use its local clock: light between 6 AM and 6 PM, dark otherwise.
-  const comparison = document.getElementById('comparison');
-  const slider = document.getElementById('compareSlider');
-  const darkPreference = window.matchMedia('(prefers-color-scheme: dark)');
-  const lightPreference = window.matchMedia('(prefers-color-scheme: light)');
 
-  function updateComparisonTheme() {
-    if (!comparison) return;
-    let theme;
-    if (darkPreference.matches) theme = 'dark';
-    else if (lightPreference.matches) theme = 'light';
-    else {
-      const hour = new Date().getHours();
-      theme = hour >= 6 && hour < 18 ? 'light' : 'dark';
-    }
-    comparison.dataset.theme = theme;
+  // Reveal sections as they enter view. Content remains available without motion.
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach(item => revealObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'));
   }
 
-  function updateComparison() {
-    if (!comparison || !slider) return;
-    const value = Math.max(0, Math.min(100, Number(slider.value) || 0));
-    comparison.style.setProperty('--split', value + '%');
-    slider.setAttribute('aria-valuetext', 'Before ' + value + ' percent, after ' + (100 - value) + ' percent');
-  }
-
-  if (comparison && slider) {
-    slider.addEventListener('input', updateComparison);
-    slider.addEventListener('change', updateComparison);
-    updateComparison();
-    updateComparisonTheme();
-    if (typeof darkPreference.addEventListener === 'function') {
-      darkPreference.addEventListener('change', updateComparisonTheme);
-      lightPreference.addEventListener('change', updateComparisonTheme);
-    } else if (typeof darkPreference.addListener === 'function') {
-      darkPreference.addListener(updateComparisonTheme);
-      lightPreference.addListener(updateComparisonTheme);
-    }
-    window.addEventListener('focus', updateComparisonTheme);
-    window.setInterval(updateComparisonTheme, 60000);
-  }
-
-  // Keep the terminal character motion lightweight and stationary in layout.
-  const ascii = document.getElementById('asciiArt');
-  if (ascii && !reducedMotion) {
-    const frames = [
-      [
-        '       .---------------------------.',
-        '       |        PAOA ONLINE         |',
-        '       |       CODE / CREATE        |',
-        '       |       SHARE / BUILD        |',
-        "       '-------------+-------------'",
-        '                     |',
-        '                _____|_____',
-        '               |  _     _  |',
-        '               | | |   | | |',
-        '               | |_______| |',
-        '               |___________|',
-        '                   /_____\\'
-      ].join('\n'),
-      [
-        '       .---------------------------.',
-        '       |      * PAOA ONLINE        |',
-        '       |       CODE / CREATE        |',
-        '       |       SHARE / BUILD        |',
-        "       '-------------+-------------'",
-        '                     |',
-        '                _____|_____',
-        '               |  o     o  |',
-        '               | | |   | | |',
-        '               | |_______| |',
-        '               |___________|',
-        '                   /_____\\'
-      ].join('\n'),
-      [
-        '       .---------------------------.',
-        '       |        PAOA ONLINE         |',
-        '       |      + CODE / CREATE       |',
-        '       |       SHARE / BUILD        |',
-        "       '-------------+-------------'",
-        '                     |',
-        '                _____|_____',
-        '               |  ^     ^  |',
-        '               | | |   | | |',
-        '               | |_______| |',
-        '               |___________|',
-        '                   /_____\\'
-      ].join('\n')
+  // Build a crisp 13x13 pixel mascot from a tiny text pattern.
+  const mascot = document.getElementById('pixelMascot');
+  if (mascot) {
+    const pattern = [
+      '0000011111000','0001111111110','0011111111111',
+      '0111100110011','0111100110011','1111111111111',
+      '1110111111101','1110011111001','0111000000011',
+      '0011111111110','0001111111110','0000111111100','0000011111000'
     ];
-    let frameIndex = 0;
-    window.setInterval(() => {
-      if (document.hidden) return;
-      ascii.style.opacity = '0.5';
-      window.setTimeout(() => {
-        frameIndex = (frameIndex + 1) % frames.length;
-        ascii.textContent = frames[frameIndex];
-        ascii.style.opacity = '1';
-      }, 100);
-    }, 850);
+    const cells = document.createDocumentFragment();
+    pattern.forEach((line, row) => {
+      [...line].forEach((value, column) => {
+        const cell = document.createElement('span');
+        cell.className = value === '1' ? 'pixel-cell is-lit' : 'pixel-cell';
+        if (value === '1' && (row + column) % 7 === 0) cell.classList.add('mint');
+        cell.style.animationDelay = ((row * 13 + column) * 8) + 'ms';
+        cells.appendChild(cell);
+      });
+    });
+    mascot.appendChild(cells);
   }
+
+  // Pointer-driven 3D parallax; disabled on touch and reduced-motion devices.
+  const pixelStage = document.getElementById('pixelStage');
+  if (pixelStage && !reducedMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let pointerFrame = 0;
+    pixelStage.addEventListener('pointermove', event => {
+      const bounds = pixelStage.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(() => {
+        pixelStage.style.setProperty('--tilt-x', (x * 7).toFixed(2) + 'deg');
+        pixelStage.style.setProperty('--tilt-y', (-y * 6).toFixed(2) + 'deg');
+        pixelStage.style.setProperty('--px', (x * 18).toFixed(1) + 'px');
+        pixelStage.style.setProperty('--py', (y * 18).toFixed(1) + 'px');
+        pixelStage.querySelectorAll('[data-depth]').forEach(layer => {
+          const depth = Number(layer.dataset.depth) || 1;
+          layer.style.transform = 'translate3d(' + (x * depth * -7).toFixed(1) + 'px,' + (y * depth * -7).toFixed(1) + 'px,' + (depth * 12) + 'px)';
+        });
+      });
+    }, { passive: true });
+    pixelStage.addEventListener('pointerleave', () => {
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pixelStage.style.setProperty('--tilt-x', '0deg');
+      pixelStage.style.setProperty('--tilt-y', '0deg');
+      pixelStage.style.setProperty('--px', '0px');
+      pixelStage.style.setProperty('--py', '0px');
+      pixelStage.querySelectorAll('[data-depth]').forEach(layer => { layer.style.transform = ''; });
+    }, { passive: true });
+  }
+
+  // ASCII terminal content is intentionally static; its caret provides a quiet live signal.
 })();
