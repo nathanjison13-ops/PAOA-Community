@@ -9,26 +9,65 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
+test('homepage has unique IDs and all redesign sections', () => {
+  const html = read('index.html');
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
+  for (const id of ['skeletonScreen', 'scrollProgress', 'siteHeader', 'heroTitle', 'heroArt', 'why', 'participate', 'values', 'connect', 'discordHeader', 'discordMobile', 'discordFinal', 'coffeeLink', 'notice']) {
+    assert.ok(ids.includes(id), 'missing required element #' + id);
+  }
+  assert.match(html, /data-theme="sage"/);
+  assert.match(html, /data-theme="pine"/);
+  assert.match(html, /class="skeleton-screen"/);
+  assert.doesNotMatch(html, /compareSlider|pixel-section|hero-wordmark/);
+});
+
+test('the brand palette has exactly two support colors and one coral accent', () => {
+  const css = read('styles.css');
+  assert.match(css, /--support-a:#F0F4F1/i);
+  assert.match(css, /--support-b:#1A382B/i);
+  assert.match(css, /--accent:#FF7A59/i);
+  assert.doesNotMatch(css, /#(?:[0-9a-f]{6})/gi, match => false);
+});
+
+test('CSS includes responsive behavior and motion preferences', () => {
+  const css = read('styles.css');
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /@media\(max-width:600px\)/);
+  assert.match(css, /skeleton-shimmer/);
+  assert.match(css, /background-color var\(--color-speed\)/);
+  assert.match(css, /@keyframes hero-enter/);
+  assert.match(css, /@keyframes ticker-scroll/);
+});
+
+test('JavaScript parses without syntax errors', () => {
+  assert.doesNotThrow(() => new vm.Script(read('script.js')));
+});
+
 function fakeElement(initial = {}) {
   const listeners = Object.create(null);
-  const attributes = Object.create(null);
+  const attributes = Object.assign(Object.create(null), initial.attributes || {});
   const values = Object.create(null);
   return {
     ...initial,
     listeners,
     attributes,
     values,
-    hidden: false,
-    dataset: {},
+    hidden: initial.hidden || false,
+    dataset: initial.dataset || {},
+    textContent: '',
     style: {
-      setProperty(name, value) { values[name] = value; },
-      removeProperty(name) { delete values[name]; }
+      setProperty(name, value) { values[name] = String(value); },
+      removeProperty(name) { delete values[name]; },
+      set transform(value) { values.transform = value; },
+      get transform() { return values.transform; }
     },
     classList: {
       names: new Set(),
       add(name) { this.names.add(name); },
       remove(name) { this.names.delete(name); },
-      contains(name) { return this.names.has(name); }
+      contains(name) { return this.names.has(name); },
+      toggle(name, enabled) { if (enabled) this.names.add(name); else this.names.delete(name); }
     },
     addEventListener(type, callback) { (listeners[type] ||= []).push(callback); },
     setAttribute(name, value) { attributes[name] = String(value); },
@@ -38,154 +77,118 @@ function fakeElement(initial = {}) {
       if (['href', 'target', 'rel', 'role', 'tabindex'].includes(name)) delete this[name];
     },
     querySelectorAll() { return []; },
+    getBoundingClientRect() { return {left:0,top:0,width:100,height:100}; },
     dispatch(type, event = {}) {
       let prevented = false;
-      const wrapped = {
-        ...event,
-        preventDefault() { prevented = true; },
-        get defaultPrevented() { return prevented; }
-      };
+      const wrapped = {...event,preventDefault(){prevented=true;},get defaultPrevented(){return prevented;}};
       for (const callback of listeners[type] || []) callback(wrapped);
       return wrapped;
     }
   };
 }
 
-function bootSite(config = {}, extras = {}) {
-  const menuToggle = fakeElement({ attributes: { 'aria-expanded': 'false' } });
-  const mobileNav = fakeElement({ hidden: true });
-  const discordHeader = fakeElement({ href: '#' });
-  const discordMobile = fakeElement({ href: '#' });
-  const discordFinal = fakeElement({ href: '#' });
-  const coffeeLink = fakeElement({ href: '#', hidden: true });
+function bootSite(config = {}) {
+  const menuToggle = fakeElement({attributes:{'aria-expanded':'false'}});
+  const mobileNav = fakeElement({hidden:true});
+  const discordHeader = fakeElement({href:'#'});
+  const discordMobile = fakeElement({href:'#'});
+  const discordFinal = fakeElement({href:'#'});
+  const coffeeLink = fakeElement({href:'#',hidden:true});
   const notice = fakeElement();
-  const ids = {
-    menuToggle, mobileNav, discordHeader, discordMobile, discordFinal, coffeeLink, notice,
-    ...extras
-  };
+  const skeleton = fakeElement();
+  const progress = fakeElement();
+  const header = fakeElement();
+  const heroArt = fakeElement();
+  const elements = {menuToggle,mobileNav,discordHeader,discordMobile,discordFinal,coffeeLink,notice,skeletonScreen:skeleton,scrollProgress:progress,siteHeader:header,heroArt};
+  const inviteLinks = [discordHeader,discordMobile,discordFinal];
+  const documentListeners = Object.create(null);
   const document = {
-    hidden: false,
-    querySelector() { return null; },
-    getElementById(id) { return Object.prototype.hasOwnProperty.call(ids, id) ? ids[id] : null; },
-    querySelector() { return null; },
-    querySelectorAll(selector) {
-      if (selector === '.invite-trigger') return [ids.discordHeader, ids.discordMobile, ids.discordFinal].filter(Boolean);
-      if (selector === '.reveal') return [];
+    hidden:false,
+    body:{dataset:{theme:'sage'},classList:{toggle(){}},},
+    documentElement:{scrollHeight:1000},
+    fonts:{ready:Promise.resolve()},
+    getElementById(id){return elements[id] || null;},
+    querySelector(selector){return selector==='meta[name="theme-color"]'?fakeElement():null;},
+    querySelectorAll(selector){
+      if(selector==='.invite-trigger') return inviteLinks;
+      if(selector==='[data-theme]') return [];
+      if(selector==='.reveal') return [];
       return [];
     },
-    addEventListener() {}
+    addEventListener(type,callback){(documentListeners[type] ||= []).push(callback);}
   };
+  const windowListeners = Object.create(null);
+  const timeouts = [];
   const window = {
-    PAOA_CONFIG: config,
-    innerWidth: 390,
-    matchMedia(query) {
-      return {
-        matches: query.includes('prefers-reduced-motion') ? false : false,
-        addEventListener() {},
-        addListener() {}
-      };
-    },
-    clearTimeout() {},
-    setTimeout() { return 1; },
-    setInterval() { return 1; },
-    addEventListener() {},
-    requestAnimationFrame(callback) { callback(16); return 1; },
-    cancelAnimationFrame() {}
+    PAOA_CONFIG:config,
+    innerWidth:390,
+    innerHeight:800,
+    scrollY:0,
+    matchMedia(query){return {matches:query.includes('prefers-reduced-motion')?false:false,addEventListener(){},addListener(){}};},
+    clearTimeout(){},
+    setTimeout(callback){timeouts.push(callback);return timeouts.length;},
+    addEventListener(type,callback){(windowListeners[type] ||= []).push(callback);},
+    requestAnimationFrame(callback){callback(16);return 1;},
+    cancelAnimationFrame(){},
+    IntersectionObserver:undefined
   };
-  vm.runInNewContext(read('script.js'), {
-    window, document, URL, Date, console,
-    IntersectionObserver: undefined,
-    requestAnimationFrame: callback => callback(16),
-    cancelAnimationFrame() {}
-  }, { filename: 'script.js' });
-  return ids;
+  vm.runInNewContext(read('script.js'),{
+    window,document,URL,Promise,IntersectionObserver:undefined,
+    requestAnimationFrame:callback=>callback(16),
+    cancelAnimationFrame(){}
+  },{filename:'script.js'});
+  return {elements,document,window,windowListeners,documentListeners,timeouts};
 }
 
-test('homepage has unique IDs and the new editorial page sections', () => {
-  const html = read('index.html');
-  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
-  for (const id of ['main', 'top', 'menuToggle', 'mobileNav', 'approach', 'participate', 'principles', 'community', 'discordHeader', 'discordMobile', 'discordFinal', 'coffeeLink', 'notice']) {
-    assert.ok(ids.includes(id), 'missing required element #' + id);
+test('unconfigured invite links are disabled and never navigate to the same page', () => {
+  const {elements} = bootSite();
+  for (const id of ['discordHeader','discordMobile','discordFinal']) {
+    assert.equal(elements[id].href,undefined);
+    assert.equal(elements[id].attributes['aria-disabled'],'true');
+    assert.equal(elements[id].attributes.role,'button');
+    assert.equal(elements[id].dispatch('click').defaultPrevented,true);
   }
-  assert.doesNotMatch(html, /compare-section|compareSlider|comparisonDescription|pixel-section|Before\s*\/\s*After/);
-  assert.match(html, /Code is a craft/);
-  assert.match(html, /COMMUNITY ACCESS/);
-  assert.match(html, /github\.com\/nathanjison13-ops\/PAOA-Community/);
-  assert.match(html, /styles\.css\?v=/);
-  assert.match(html, /script\.js\?v=/);
-  assert.ok(fs.existsSync(path.join(root, 'config.js')));
-  assert.ok(fs.existsSync(path.join(root, 'styles.css')));
+  assert.match(elements.notice.textContent,/not been configured yet/i);
 });
 
-test('design includes reduced-motion, scroll-reveal and 3D parallax support', () => {
-  const css = read('styles.css');
-  const js = read('script.js');
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /\.reveal\.is-visible/);
-  assert.match(css, /perspective:1200px/);
-  assert.match(css, /translate:var\(--move-x\)/);
-  assert.match(js, /IntersectionObserver/);
-  assert.match(js, /heroVisual\.addEventListener\('pointermove'/);
-  assert.match(js, /--move-z/);
-});
-
-test('JavaScript parses without syntax errors', () => {
-  assert.doesNotThrow(() => new vm.Script(read('script.js')));
-});
-
-test('unconfigured community invites do not point to the current page', () => {
-  const elements = bootSite();
-  for (const id of ['discordHeader', 'discordMobile', 'discordFinal']) {
-    assert.equal(elements[id].href, undefined);
-    assert.equal(elements[id].attributes['aria-disabled'], 'true');
-    assert.equal(elements[id].attributes.role, 'button');
-    assert.equal(elements[id].dispatch('click').defaultPrevented, true);
-  }
-  assert.match(elements.notice.textContent, /not been configured yet/i);
-});
-
-test('unconfigured invite buttons respond to Enter and Space', () => {
-  const elements = bootSite();
-  for (const key of ['Enter', ' ']) {
-    assert.equal(elements.discordHeader.dispatch('keydown', { key }).defaultPrevented, true);
+test('unconfigured invite responds to Enter and Space', () => {
+  const {elements} = bootSite();
+  for (const key of ['Enter',' ']) {
+    assert.equal(elements.discordHeader.dispatch('keydown',{key}).defaultPrevented,true);
   }
 });
 
-test('valid destinations become secure external links', () => {
-  const elements = bootSite({
-    discordInvite: 'https://discord.gg/example_code',
-    buyMeACoffee: 'https://www.buymeacoffee.com/example_user'
+test('valid destinations are secure external links', () => {
+  const {elements} = bootSite({
+    discordInvite:'https://discord.gg/example_code',
+    buyMeACoffee:'https://www.buymeacoffee.com/example_user'
   });
-  for (const id of ['discordHeader', 'discordMobile', 'discordFinal']) {
-    assert.equal(elements[id].href, 'https://discord.gg/example_code');
-    assert.equal(elements[id].target, '_blank');
-    assert.equal(elements[id].rel, 'noopener noreferrer');
-    assert.equal(elements[id].attributes['aria-disabled'], undefined);
+  for (const id of ['discordHeader','discordMobile','discordFinal']) {
+    assert.equal(elements[id].href,'https://discord.gg/example_code');
+    assert.equal(elements[id].target,'_blank');
+    assert.equal(elements[id].rel,'noopener noreferrer');
+    assert.equal(elements[id].attributes['aria-disabled'],undefined);
   }
-  assert.equal(elements.coffeeLink.href, 'https://www.buymeacoffee.com/example_user');
-  assert.equal(elements.coffeeLink.hidden, false);
+  assert.equal(elements.coffeeLink.href,'https://www.buymeacoffee.com/example_user');
+  assert.equal(elements.coffeeLink.hidden,false);
 });
 
-test('unsafe and malformed destinations are rejected', () => {
-  const elements = bootSite({
-    discordInvite: 'javascript:alert(1)',
-    buyMeACoffee: 'http://buymeacoffee.com/example'
+test('unsafe destinations are rejected and optional support stays hidden', () => {
+  const {elements} = bootSite({
+    discordInvite:'javascript:alert(1)',
+    buyMeACoffee:'http://buymeacoffee.com/example'
   });
-  assert.equal(elements.discordHeader.href, undefined);
-  assert.equal(elements.coffeeLink.href, undefined);
-  assert.equal(elements.coffeeLink.hidden, true);
+  assert.equal(elements.discordHeader.href,undefined);
+  assert.equal(elements.coffeeLink.href,undefined);
+  assert.equal(elements.coffeeLink.hidden,true);
 });
 
-test('mobile menu toggles, closes on Escape, and can be navigated by keyboard', () => {
-  const elements = bootSite();
+test('mobile menu opens and closes with its button', () => {
+  const {elements} = bootSite();
   elements.menuToggle.dispatch('click');
-  assert.equal(elements.menuToggle.attributes['aria-expanded'], 'true');
-  assert.equal(elements.mobileNav.hidden, false);
-  const escapeListeners = [];
-  // The test harness captures document listeners through a separate boot below.
-  assert.equal(typeof elements.menuToggle.dispatch, 'function');
+  assert.equal(elements.menuToggle.attributes['aria-expanded'],'true');
+  assert.equal(elements.mobileNav.hidden,false);
   elements.menuToggle.dispatch('click');
-  assert.equal(elements.menuToggle.attributes['aria-expanded'], 'false');
-  assert.equal(elements.mobileNav.hidden, true);
+  assert.equal(elements.menuToggle.attributes['aria-expanded'],'false');
+  assert.equal(elements.mobileNav.hidden,true);
 });

@@ -1,42 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d12">
-  <meta name="description" content="PAOA Community is a place for developers to exchange ideas, share what they are building, and learn together.">
+  <meta name="theme-color" content="#F0F4F1">
+  <meta name="description" content="PAOA Community: make things, share ideas, and learn alongside other developers.">
   <meta property="og:title" content="PAOA Community">
-  <meta property="og:description" content="Code is a craft. Community is the multiplier.">
+  <meta property="og:description" content="The best things are built together.">
   <meta property="og:type" content="website">
-  <title>PAOA Community | Code is a craft</title>
+  <title>PAOA Community — The best things are built together</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229-6">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261230-1">
   <script src="config.js?v=20261229-3" defer></script>
-  <script src="script.js?v=20261229-5" defer></script>
+  <script src="script.js?v=20261230-1" defer></script>
 </head>
-<body>
+<body data-theme="sage">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <div class="skeleton-screen" id="skeletonScreen" aria-hidden="true">
+    <div class="skeleton-inner">
+      <div class="skeleton-nav">
+        <span class="skeleton-brand"></span>
+        <span class="skeleton-nav-links"></span>
+        <span class="skeleton-nav-cta"></span>
+      </div>
+      <div class="skeleton-hero">
+        <div class="skeleton-copy">
+          <span class="skeleton-line short"></span>
+          <span class="skeleton-line headline"></span>
+          <span class="skeleton-line headline second"></span>
+          <span class="skeleton-line body"></span>
+          <span class="skeleton-line body smaller"></span>
+          <span class="skeleton-button"></span>
+        </div>
+        <div class="skeleton-art"><span></span><i></i><b></b></div>
+      </div>
+      <div class="skeleton-rail"></div>
+      <div class="skeleton-section">
+        <span class="skeleton-line short"></span>
+        <span class="skeleton-line headline"></span>
+        <span class="skeleton-line body"></span>
+        <span class="skeleton-line body smaller"></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="PAOA Community home">
-        <span class="brand-mark" aria-hidden="true">P<span>.</span></span>
-        <span class="brand-name">PAOA <span>COMMUNITY</span></span>
+        <span class="brand-symbol" aria-hidden="true">P<span>.</span></span>
+        <span class="brand-word">PAOA <small>COMMUNITY</small></span>
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#approach">Approach</a>
-        <a href="#participate">Ways to take part</a>
-        <a href="#principles">What we value</a>
-        <a class="nav-source" href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+        <a href="#why">Why PAOA</a>
+        <a href="#participate">Take part</a>
+        <a href="#values">Our values</a>
+        <a href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
       </nav>
 
       <div class="header-actions">
-        <a class="support-link" id="coffeeLink" hidden target="_blank" rel="noopener noreferrer">Support the project <span aria-hidden="true">↗</span></a>
-        <a class="button button-small button-muted invite-trigger" id="discordHeader" role="button" tabindex="0" aria-disabled="true">
-          <span>Community invite</span><span class="button-arrow" aria-hidden="true">↗</span>
+        <a class="support-link" id="coffeeLink" hidden target="_blank" rel="noopener noreferrer">Support PAOA <span aria-hidden="true">↗</span></a>
+        <a class="button button-small button-accent invite-trigger" id="discordHeader" role="button" tabindex="0" aria-disabled="true">
+          <span>Find your people</span><span aria-hidden="true">↗</span>
         </a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span>
@@ -45,163 +74,147 @@
     </div>
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="#approach">Approach</a>
-      <a href="#participate">Ways to take part</a>
-      <a href="#principles">What we value</a>
+      <a href="#why">Why PAOA</a>
+      <a href="#participate">Take part</a>
+      <a href="#values">Our values</a>
       <a href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">Website source <span aria-hidden="true">↗</span></a>
-      <a class="mobile-invite invite-trigger" id="discordMobile" role="button" tabindex="0" aria-disabled="true">Community invite <span aria-hidden="true">↗</span></a>
+      <a class="mobile-invite invite-trigger" id="discordMobile" role="button" tabindex="0" aria-disabled="true">Find your people <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero section-shell" id="top" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-rule"></span> PAOA / A DEVELOPER COMMUNITY</p>
-        <h1 id="heroTitle">Code is a craft.<br>Community is the <span>multiplier.</span></h1>
-        <p class="hero-description">A place to exchange ideas, work through problems, share what you are building, and learn from the people building alongside you.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#approach">Explore the approach <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">Inspect the source <span aria-hidden="true">↗</span></a>
+    <section class="hero page-section" id="top" data-theme="sage" aria-labelledby="heroTitle">
+      <div class="hero-inner page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow hero-enter"><span class="eyebrow-dot"></span> A COMMUNITY FOR PEOPLE WHO BUILD</p>
+          <h1 id="heroTitle" class="hero-enter hero-title">The best things<br>are built <em>together.</em></h1>
+          <p class="hero-description hero-enter">Make things. Share ideas. Ask better questions. Find people who make the work more fun and the learning more meaningful.</p>
+          <div class="hero-actions hero-enter">
+            <a class="button button-accent button-large" href="#why">Get to know PAOA <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#participate">See what happens here <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note hero-enter"><span>CURIOUS MINDS</span><i></i><span>OPEN BUILDS</span><i></i><span>GOOD PEOPLE</span></div>
         </div>
-        <div class="hero-foot">
-          <span>01 / CURIOSITY</span><i></i><span>02 / PRACTICE</span><i></i><span>03 / GENEROSITY</span>
+
+        <div class="hero-art" id="heroArt" aria-label="Original animated PAOA community illustration">
+          <div class="art-halo art-layer" data-depth="1" aria-hidden="true"></div>
+          <div class="art-orbit art-layer" data-depth="2" aria-hidden="true"><span></span><i></i><b></b></div>
+          <div class="art-shape art-shape-back art-layer" data-depth="1" aria-hidden="true"></div>
+          <div class="art-shape art-shape-main art-layer" data-depth="3" aria-hidden="true">
+            <span class="art-letter">P</span>
+            <span class="art-letter-dot">.</span>
+          </div>
+          <div class="art-shape art-shape-cutout art-layer" data-depth="4" aria-hidden="true"></div>
+          <div class="art-spark spark-one" aria-hidden="true">✳</div>
+          <div class="art-spark spark-two" aria-hidden="true">✳</div>
+          <div class="art-float art-float-one art-layer" data-depth="4"><span class="float-icon">✦</span><span>SHARE IDEAS</span></div>
+          <div class="art-float art-float-two art-layer" data-depth="2"><span class="float-dot"></span><span>MAKE SOMETHING</span></div>
+          <div class="art-float art-float-three art-layer" data-depth="5"><span class="float-symbol">{ }</span><span>LEARN TOGETHER</span></div>
+          <span class="art-caption art-caption-left">PAOA / 001</span>
+          <span class="art-caption art-caption-right">MADE TO BE SHARED</span>
         </div>
       </div>
+      <div class="hero-bottom page-shell"><span>SCROLL A LITTLE</span><span class="scroll-cue" aria-hidden="true"></span><span>THERE'S MORE TO EXPLORE</span></div>
+    </section>
 
-      <div class="hero-visual" aria-label="Original isometric pixel geometry representing a shared technical workspace">
-        <div class="scene-grid scene-layer" data-depth="1" aria-hidden="true"></div>
-        <div class="scene-orbit scene-layer" data-depth="2" aria-hidden="true"></div>
-        <div class="scene-annotation scene-annotation-top scene-layer" data-depth="1" aria-hidden="true">FIELD / 001 <span>PAOA_CORE</span></div>
-        <div class="scene-annotation scene-annotation-bottom scene-layer" data-depth="2" aria-hidden="true">X 000.24 <span>Z 001.08</span></div>
-        <div class="scene-geometry scene-layer" data-depth="4" aria-hidden="true">
-          <svg viewBox="0 0 600 590" role="img" aria-label="Isometric geometric structure made from layered blue and mint pixel shapes">
-            <g class="svg-grid" fill="none" stroke="#29364a" stroke-width="1">
-              <path d="M30 70H570M30 150H570M30 230H570M30 310H570M30 390H570M30 470H570M30 550H570"/>
-              <path d="M70 20V570M150 20V570M230 20V570M310 20V570M390 20V570M470 20V570M550 20V570"/>
-            </g>
-            <g fill="none" stroke="#3d5375" stroke-width="1.1" opacity=".65">
-              <path d="M300 44V520M60 295H542"/>
-              <path d="M75 110L300 240L525 110M75 480L300 350L525 480" stroke-dasharray="4 8"/>
-            </g>
-            <g class="iso-core" stroke-width="1.5" stroke-linejoin="round">
-              <path d="M300 95L468 194L300 293L132 194Z" fill="#1d314b" stroke="#548eff"/>
-              <path d="M132 194L300 293V487L132 388Z" fill="#101d2e" stroke="#395b8c"/>
-              <path d="M468 194L300 293V487L468 388Z" fill="#172943" stroke="#4772a8"/>
-            </g>
-            <g fill="none" stroke="#42618f" stroke-width="1" opacity=".7">
-              <path d="M188 228L300 294L412 228M188 296L300 362L412 296M188 364L300 430L412 364"/>
-              <path d="M188 228V363M244 261V397M356 261V397M412 228V363"/>
-              <path d="M244 162L300 194L356 162M244 226L300 260L356 226"/>
-            </g>
-            <g class="pixel-blue" fill="#4b8dff">
-              <rect x="274" y="128" width="13" height="13"/><rect x="301" y="143" width="13" height="13"/><rect x="328" y="128" width="13" height="13"/>
-              <rect x="218" y="218" width="14" height="14"/><rect x="245" y="234" width="14" height="14"/><rect x="272" y="250" width="14" height="14"/>
-              <rect x="329" y="250" width="14" height="14"/><rect x="356" y="234" width="14" height="14"/><rect x="383" y="218" width="14" height="14"/>
-            </g>
-            <g class="pixel-mint" fill="#7ed6b4">
-              <rect x="298" y="278" width="16" height="16"/><rect x="325" y="294" width="12" height="12"/><rect x="271" y="294" width="12" height="12"/>
-              <rect x="298" y="330" width="12" height="12"/><rect x="298" y="372" width="12" height="12"/>
-            </g>
-            <g fill="#111a29" stroke="#558eff" stroke-width="1.2">
-              <path d="M64 190L98 170L132 190L98 210Z"/><path d="M98 210V249L132 229V190Z"/><path d="M64 190V229L98 249V210Z"/>
-              <path d="M468 405L502 385L536 405L502 425Z"/><path d="M502 425V464L536 444V405Z"/><path d="M468 405V444L502 464V425Z"/>
-            </g>
-            <g fill="#7ed6b4"><circle cx="300" cy="95" r="4"/><circle cx="132" cy="194" r="3"/><circle cx="468" cy="194" r="3"/></g>
-          </svg>
-        </div>
-        <div class="scene-readout scene-layer" data-depth="5" aria-hidden="true">
-          <div class="readout-bar"><span class="readout-dots"><i></i><i></i><i></i></span><span>PAOA / WORKBENCH</span><span class="readout-label">CONCEPT</span></div>
-          <div class="readout-body">
-            <p><span class="readout-prompt">$</span> make something useful</p>
-            <p><span class="readout-prompt">&gt;</span> learn from the process</p>
-            <p><span class="readout-prompt">&gt;</span> pass the knowledge on<span class="readout-caret"></span></p>
+    <section class="manifesto page-section" id="why" data-theme="pine" aria-labelledby="whyTitle">
+      <div class="page-shell manifesto-inner">
+        <p class="section-kicker reveal"><span>01</span> WHY COMMUNITY MATTERS</p>
+        <div class="manifesto-grid">
+          <h2 class="manifesto-title reveal" id="whyTitle">Code is only<br>part of the <em>story.</em></h2>
+          <div class="manifesto-copy reveal">
+            <p>The best part of building is what happens around the work: the question that unlocks an idea, the answer someone takes time to explain, the small discovery that saves another person an afternoon.</p>
+            <p>PAOA Community is about making room for those moments.</p>
+            <a class="text-link text-link-on-dark" href="#participate">See how to take part <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-        <span class="scene-corner scene-corner-left" aria-hidden="true">FIG. 001</span>
-        <span class="scene-corner scene-corner-right" aria-hidden="true">PAOA / COMMUNITY</span>
+        <div class="manifesto-stamp reveal" aria-hidden="true"><span>GOOD IDEAS</span><b>+</b><span>GOOD PEOPLE</span><b>=</b><strong>MORE</strong></div>
       </div>
     </section>
 
-    <div class="principle-rail section-shell reveal" aria-label="Community principles">
-      <span class="rail-label">THE PAOA APPROACH</span>
-      <div class="rail-items"><span>Curiosity</span><b>/</b><span>Practice</span><b>/</b><span>Generosity</span></div>
-      <span class="rail-index">EST. IN THE WORK</span>
+    <section class="participate page-section" id="participate" data-theme="sage" aria-labelledby="participateTitle">
+      <div class="page-shell participate-inner">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker reveal"><span>02</span> WHAT YOU CAN BRING</p>
+            <h2 class="section-title reveal" id="participateTitle">Come as you are.<br><em>Bring what you've got.</em></h2>
+          </div>
+          <p class="section-intro reveal">A finished project is not the entry ticket. A question, an experiment, or a little curiosity is enough to start.</p>
+        </div>
+
+        <div class="participation-list">
+          <article class="participation-item reveal">
+            <span class="item-number">01</span>
+            <div class="item-icon item-icon-one" aria-hidden="true"><span>?</span></div>
+            <div class="item-copy"><h3>Ask the question</h3><p>Work through the tricky part with people who enjoy figuring things out.</p></div>
+            <span class="item-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="participation-item reveal">
+            <span class="item-number">02</span>
+            <div class="item-icon item-icon-two" aria-hidden="true"><span>✳</span></div>
+            <div class="item-copy"><h3>Share the discovery</h3><p>Pass on the shortcut, the lesson, or the idea you wish you had found earlier.</p></div>
+            <span class="item-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="participation-item reveal">
+            <span class="item-number">03</span>
+            <div class="item-icon item-icon-three" aria-hidden="true"><span>{ }</span></div>
+            <div class="item-copy"><h3>Make something real</h3><p>Turn a rough idea into a project, one thoughtful step at a time.</p></div>
+            <span class="item-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker-band" data-theme="sage" aria-hidden="true">
+      <div class="ticker-track"><span>ASK</span><b>✳</b><span>SHARE</span><b>✳</b><span>BUILD</span><b>✳</b><span>LEARN</span><b>✳</b><span>ASK</span><b>✳</b><span>SHARE</span><b>✳</b><span>BUILD</span><b>✳</b><span>LEARN</span><b>✳</b></div>
     </div>
 
-    <section class="story-section section-shell" id="approach" aria-labelledby="approachTitle">
-      <div class="section-index reveal"><span>01</span><span>THE REASON</span></div>
-      <div class="story-grid">
-        <h2 class="section-heading reveal" id="approachTitle">The best work rarely happens <span>in isolation.</span></h2>
-        <div class="story-copy reveal">
-          <p>Good developers learn by making things. Great communities make that process less solitary.</p>
-          <p>Questions become conversations. Experiments become lessons. Useful ideas find their way into someone else's work.</p>
-        </div>
-      </div>
-      <div class="story-foot reveal"><span>SHARED CONTEXT</span><span class="story-line"></span><span>BETTER QUESTIONS</span><span class="story-line"></span><span>MORE ROOM TO GROW</span></div>
-    </section>
-
-    <section class="participate-section section-shell" id="participate" aria-labelledby="participateTitle">
-      <div class="section-index reveal"><span>02</span><span>WAYS TO TAKE PART</span></div>
-      <div class="participate-heading reveal">
-        <h2 class="section-heading" id="participateTitle">Bring the work <span>in progress.</span></h2>
-        <p>Start wherever you are. The value is in sharing the process, not pretending to have every answer.</p>
-      </div>
-
-      <div class="participation-list">
-        <article class="participation-row reveal">
-          <span class="row-number">01</span>
-          <div class="row-main"><h3>Learn out loud</h3><p>Ask the question. Follow the thread. Take a new idea back to your next build.</p></div>
-          <span class="row-tag">CURIOSITY</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </article>
-        <article class="participation-row reveal">
-          <span class="row-number">02</span>
-          <div class="row-main"><h3>Share what works</h3><p>Show the solution, the experiment, or the small detail that made something click.</p></div>
-          <span class="row-tag">GENEROSITY</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </article>
-        <article class="participation-row reveal">
-          <span class="row-number">03</span>
-          <div class="row-main"><h3>Build with others</h3><p>Bring a half-formed idea and give it room to become something useful.</p></div>
-          <span class="row-tag">PRACTICE</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="values-section section-shell" id="principles" aria-labelledby="valuesTitle">
-      <div class="section-index reveal"><span>03</span><span>WHAT WE VALUE</span></div>
-      <div class="values-grid">
-        <h2 class="section-heading reveal" id="valuesTitle">A good community is built <span>in the details.</span></h2>
-        <div class="values-list">
-          <article class="value-row reveal"><span>A / 01</span><div><h3>Stay curious</h3><p>Treat every problem as a chance to understand more.</p></div></article>
-          <article class="value-row reveal"><span>A / 02</span><div><h3>Be clear</h3><p>Explain the why, not just the final answer.</p></div></article>
-          <article class="value-row reveal"><span>A / 03</span><div><h3>Leave things better</h3><p>Share knowledge in a way that helps the next person.</p></div></article>
+    <section class="values page-section" id="values" data-theme="pine" aria-labelledby="valuesTitle">
+      <div class="page-shell values-inner">
+        <p class="section-kicker reveal"><span>03</span> THE WAY WE SHOW UP</p>
+        <div class="values-layout">
+          <h2 class="section-title values-title reveal" id="valuesTitle">Good energy.<br><em>Good work.</em></h2>
+          <div class="values-grid">
+            <article class="value-card reveal"><span class="value-index">A / 01</span><h3>Stay curious.</h3><p>Keep asking why. There is always another layer to understand.</p><span class="value-mark" aria-hidden="true">?</span></article>
+            <article class="value-card reveal"><span class="value-index">A / 02</span><h3>Be generous.</h3><p>Share what you know. Make the next person's path a little clearer.</p><span class="value-mark" aria-hidden="true">+</span></article>
+            <article class="value-card reveal"><span class="value-index">A / 03</span><h3>Build with care.</h3><p>Take the time to make useful things, and make them well.</p><span class="value-mark" aria-hidden="true">{ }</span></article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="access-section section-shell reveal" id="community" aria-labelledby="accessTitle">
-      <div class="access-index"><span>04</span><span>COMMUNITY ACCESS</span></div>
-      <div class="access-content">
-        <div class="access-copy">
-          <h2 id="accessTitle">Your next idea deserves <span>a bigger room.</span></h2>
-          <p>The community invite still needs to be connected. The page is ready; the destination is not configured yet.</p>
+    <section class="connect page-section" id="connect" data-theme="sage" aria-labelledby="connectTitle">
+      <div class="page-shell connect-inner">
+        <div class="connect-art reveal" aria-hidden="true">
+          <div class="connect-ring ring-one"></div><div class="connect-ring ring-two"></div>
+          <span class="connect-star star-a">✳</span><span class="connect-star star-b">✦</span>
+          <div class="connect-orb"><span>PAOA</span><b>.</b></div>
         </div>
-        <div class="access-actions">
-          <a class="button button-invite invite-trigger" id="discordFinal" role="button" tabindex="0" aria-disabled="true">
-            <span>Community invite not configured</span><span aria-hidden="true">↗</span>
-          </a>
-          <a class="text-link" href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">View website source <span aria-hidden="true">↗</span></a>
+        <div class="connect-copy">
+          <p class="section-kicker reveal"><span>04</span> YOUR NEXT STEP</p>
+          <h2 class="section-title reveal" id="connectTitle">Got an idea?<br><em>Bring it here.</em></h2>
+          <p class="connect-description reveal">The community invite is not connected yet. The welcome mat is ready; the actual destination still needs to be added.</p>
+          <div class="connect-actions reveal">
+            <a class="button button-accent button-large invite-trigger" id="discordFinal" role="button" tabindex="0" aria-disabled="true"><span>Community invite not configured</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">Explore the website source <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer section-shell">
-    <a class="footer-brand" href="#top">PAOA<span>.</span></a>
-    <span class="footer-note">A DEVELOPER COMMUNITY</span>
-    <a class="footer-source" href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">WEBSITE SOURCE <span aria-hidden="true">↗</span></a>
+  <footer class="site-footer page-section" data-theme="pine">
+    <div class="page-shell footer-inner">
+      <a class="footer-brand" href="#top">PAOA<span>.</span></a>
+      <p>Built around curiosity.<br>Made better together.</p>
+      <div class="footer-links">
+        <a href="#why">Why PAOA</a>
+        <a href="#participate">Take part</a>
+        <a href="#values">Our values</a>
+        <a href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">Source ↗</a>
+      </div>
+      <span class="footer-end">PAOA COMMUNITY / 2026</span>
+    </div>
   </footer>
 
   <div class="notice" id="notice" role="status" aria-live="polite"></div>

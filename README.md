@@ -1,28 +1,33 @@
 # PAOA Community website
 
-A static, responsive landing page for the PAOA developer community. The site is built with HTML, CSS, and vanilla JavaScript and is deployed through GitHub Pages.
+A responsive, animated community landing page built with static HTML, CSS, and vanilla JavaScript and deployed through GitHub Pages.
 
-## Configure community and support links
+## Design system
+
+The visual identity uses exactly three brand colors:
+
+- Support A: Sage Mist \`#F0F4F1\`
+- Support B: Deep Pine \`#1A382B\`
+- Accent: Coral \`#FF7A59\`
+
+The page background and foreground transition between Sage Mist and Deep Pine as themed sections pass through the center of the viewport. Coral is reserved for high-attention moments and primary actions.
+
+## Motion and loading
+
+- Hero entrance, organic floating artwork, scroll reveals, hover feedback, ticker, and scroll-linked palette changes.
+- Motion respects \`prefers-reduced-motion\`.
+- The skeleton screen mirrors the page layout and appears only when the initial load takes longer than 280 ms, avoiding a flash on fast loads.
+- Scroll and pointer work is kept lightweight and off-screen animations are paused when the document is hidden.
+
+## Configure links
 
 Edit \`config.js\`:
 
-- \`discordInvite\`: add a permanent Discord invite URL when the community invite is ready.
-- \`buyMeACoffee\`: add the project's support page URL if one is created.
+- \`discordInvite\`: add a permanent HTTPS Discord invite URL when ready.
+- \`buyMeACoffee\`: add the project's HTTPS support page URL if one is created.
 
-The invite controls remain disabled until a valid HTTPS Discord invite is configured. The optional support link stays hidden until a valid HTTPS Buy Me a Coffee URL is provided. No placeholder destination is embedded.
+The invite controls remain disabled until a valid Discord invite is configured. The optional support link stays hidden until a valid destination is provided. No placeholder invite or payment URL is embedded.
 
-## Design and behavior
+## Deployment and checks
 
-- Desktop and mobile layouts use the same content hierarchy.
-- The hero geometry is original inline SVG, with a small pointer-parallax effect on fine-pointer desktop devices.
-- Motion is progressively enhanced and disabled for reduced-motion preferences.
-- Navigation is keyboard-operable and collapses into a mobile menu.
-- External destinations are host-validated and opened with \`noopener noreferrer\`.
-
-## Deployment
-
-GitHub Actions validates the site and deploys the root directory to GitHub Pages on each push to \`main\`.
-
-## Automated checks
-
-The smoke tests cover page structure, unique IDs, asset references, removed legacy comparison UI, motion behavior, keyboard-accessible invite handling, secure external destinations, and mobile menu state.
+GitHub Actions validates the site and runs the smoke tests before publishing the root directory to GitHub Pages.
