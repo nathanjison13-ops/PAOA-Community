@@ -65,6 +65,7 @@ function bootSite(config = {}, extras = {}) {
   };
   const document = {
     hidden: false,
+    querySelector() { return null; },
     getElementById(id) { return Object.prototype.hasOwnProperty.call(ids, id) ? ids[id] : null; },
     querySelector() { return null; },
     querySelectorAll(selector) {
