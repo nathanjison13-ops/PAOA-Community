@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0e">
+  <meta name="description" content="The PAOA community. Build, learn, share, and improve together.">
+  <title>PAOA Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PAOA home">
+      <span class="brand-mark">P<span>.</span></span>
+      <span class="brand-name">PAOA <small>COMMUNITY</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#community">Community</a>
+    </nav>
+    <a class="coffee-button" id="coffeeLink" href="#" target="_blank" rel="noopener noreferrer"><span class="coffee-icon">☕</span> Buy Me a Coffee <span class="arrow">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> THE PAOA COMMUNITY</div>
+      <h1>Build better.<br><span>Build together.</span></h1>
+      <p class="hero-copy">A place for developers, creators, and curious minds to connect, share progress, get help, and make something great.</p>
+      <div class="hero-actions">
+        <a class="join-button" id="discordLink" href="#" target="_blank" rel="noopener noreferrer">Join the Discord <span>↗</span></a>
+        <a class="secondary-button" href="#about">Explore the community <span>↓</span></a>
+      </div>
+      <div class="hero-foot"><span class="line"></span><span>LEARN&nbsp; · &nbsp;CREATE&nbsp; · &nbsp;COLLABORATE</span><span class="line"></span></div>
+    </section>
+
+    <section class="community-grid" id="community">
+      <article class="feature-card feature-main">
+        <div class="card-index">01 / CONNECT</div><div class="card-symbol">⌘</div>
+        <h2>Find your people.</h2><p>Meet builders, exchange ideas, ask questions, and share what you're working on.</p>
+        <span class="card-label">COMMUNITY FIRST</span>
+      </article>
+      <article class="feature-card">
+        <div class="card-index">02 / LEARN</div><div class="card-symbol symbol-green">↗</div>
+        <h2>Keep improving.</h2><p>Get feedback, discover useful resources, and learn from each other.</p>
+        <span class="card-label">GROW TOGETHER</span>
+      </article>
+      <article class="feature-card">
+        <div class="card-index">03 / CREATE</div><div class="card-symbol symbol-orange">✳</div>
+        <h2>Show your work.</h2><p>Share projects, progress updates, experiments, and releases.</p>
+        <span class="card-label">MAKE IT REAL</span>
+      </article>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-kicker">A COMMUNITY FOR BUILDERS</div>
+      <div><h2>Good work gets<br>better together.</h2><p>PAOA Community is a welcoming space to discuss development, trade knowledge, celebrate milestones, and help one another move forward. Whether you're starting out or already building, there's room for you here.</p><a class="text-link" id="aboutDiscord" href="#" target="_blank" rel="noopener noreferrer">Find us on Discord <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">PAOA<span>.</span></a><span>BUILD SOMETHING WORTH SHARING.</span><span>© <span id="year"></span> PAOA COMMUNITY</span></footer>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  <script src="config.js"></script><script src="script.js"></script>
+</body>
+</html>
