@@ -89,6 +89,8 @@ test('HTML assets exist and IDs are unique', () => {
   assert.match(html, /styles\.css\?v=/);
   assert.match(html, /script\.js\?v=/);
   assert.match(html, /aria-describedby="comparisonDescription"/);
+  assert.match(read('styles.css'), /\.comparison:focus-within/, 'keyboard focus must be visible on the comparison panel');
+  assert.match(read('styles.css'), /font-size:10px/, 'coffee link sizing must remain compact');
   assert.ok(fs.existsSync(path.join(root, 'config.js')));
   assert.ok(fs.existsSync(path.join(root, 'styles.css')));
 });
