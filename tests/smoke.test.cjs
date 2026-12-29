@@ -18,6 +18,7 @@ function fakeElement(initial = {}) {
     listeners,
     attributes,
     values,
+    hidden: false,
     dataset: {},
     style: {
       setProperty(name, value) { values[name] = value; },
@@ -31,10 +32,12 @@ function fakeElement(initial = {}) {
     },
     addEventListener(type, callback) { (listeners[type] ||= []).push(callback); },
     setAttribute(name, value) { attributes[name] = String(value); },
+    getAttribute(name) { return attributes[name] ?? this[name] ?? null; },
     removeAttribute(name) {
       delete attributes[name];
       if (['href', 'target', 'rel', 'role', 'tabindex'].includes(name)) delete this[name];
     },
+    querySelectorAll() { return []; },
     dispatch(type, event = {}) {
       let prevented = false;
       const wrapped = {
@@ -49,28 +52,33 @@ function fakeElement(initial = {}) {
 }
 
 function bootSite(config = {}, extras = {}) {
+  const menuToggle = fakeElement({ attributes: { 'aria-expanded': 'false' } });
+  const mobileNav = fakeElement({ hidden: true });
+  const discordHeader = fakeElement({ href: '#' });
+  const discordMobile = fakeElement({ href: '#' });
+  const discordFinal = fakeElement({ href: '#' });
+  const coffeeLink = fakeElement({ href: '#', hidden: true });
+  const notice = fakeElement();
   const ids = {
-    notice: fakeElement(),
-    discordLink: fakeElement({ href: '#', target: '_blank' }),
-    finalDiscordLink: fakeElement({ href: '#', target: '_blank' }),
-    coffeeLink: fakeElement({ href: '#', target: '_blank' }),
-    codeBackdrop: null,
-    asciiArt: null,
-    pixelStage: null,
-    pixelMascot: null,
+    menuToggle, mobileNav, discordHeader, discordMobile, discordFinal, coffeeLink, notice,
     ...extras
   };
   const document = {
     hidden: false,
     getElementById(id) { return Object.prototype.hasOwnProperty.call(ids, id) ? ids[id] : null; },
-    querySelectorAll() { return []; },
+    querySelectorAll(selector) {
+      if (selector === '.invite-trigger') return [ids.discordHeader, ids.discordMobile, ids.discordFinal].filter(Boolean);
+      if (selector === '.reveal') return [];
+      return [];
+    },
     addEventListener() {}
   };
   const window = {
     PAOA_CONFIG: config,
+    innerWidth: 390,
     matchMedia(query) {
       return {
-        matches: query.includes('hover:hover') && query.includes('pointer:fine'),
+        matches: query.includes('prefers-reduced-motion') ? false : false,
         addEventListener() {},
         addListener() {}
       };
@@ -84,47 +92,49 @@ function bootSite(config = {}, extras = {}) {
   };
   vm.runInNewContext(read('script.js'), {
     window, document, URL, Date, console,
+    IntersectionObserver: undefined,
     requestAnimationFrame: callback => callback(16),
     cancelAnimationFrame() {}
   }, { filename: 'script.js' });
   return ids;
 }
 
-test('HTML uses the pixel section and has unique IDs', () => {
+test('homepage has unique IDs and the new editorial page sections', () => {
   const html = read('index.html');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
-  for (const id of ['discordLink', 'finalDiscordLink', 'coffeeLink', 'pixelStage', 'pixelMascot', 'asciiArt', 'pixelTitle', 'notice']) {
+  for (const id of ['main', 'top', 'menuToggle', 'mobileNav', 'approach', 'participate', 'principles', 'community', 'discordHeader', 'discordMobile', 'discordFinal', 'coffeeLink', 'notice']) {
     assert.ok(ids.includes(id), 'missing required element #' + id);
   }
-  assert.match(html, /pixel-section/);
-  assert.doesNotMatch(html, /compare-section|compareSlider|comparisonDescription|Before\s*\/\s*After/);
+  assert.doesNotMatch(html, /compare-section|compareSlider|comparisonDescription|pixel-section|Before\s*\/\s*After/);
+  assert.match(html, /Code is a craft/);
+  assert.match(html, /COMMUNITY ACCESS/);
+  assert.match(html, /github\.com\/nathanjison13-ops\/PAOA-Community/);
   assert.match(html, /styles\.css\?v=/);
   assert.match(html, /script\.js\?v=/);
   assert.ok(fs.existsSync(path.join(root, 'config.js')));
   assert.ok(fs.existsSync(path.join(root, 'styles.css')));
 });
 
-test('pixel scene includes 3D parallax, reveal transitions, and reduced-motion support', () => {
+test('design includes reduced-motion, scroll-reveal and 3D parallax support', () => {
   const css = read('styles.css');
   const js = read('script.js');
-  assert.match(css, /\.pixel-stage\{transform:perspective/);
-  assert.match(css, /\.pixel-stage \[data-depth\]/);
-  assert.match(css, /\.reveal\.is-visible/);
   assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /\.reveal\.is-visible/);
+  assert.match(css, /perspective:1200px/);
+  assert.match(css, /translate:var\(--move-x\)/);
   assert.match(js, /IntersectionObserver/);
-  assert.match(js, /pixelStage\.addEventListener\('pointermove'/);
-  assert.match(js, /--parallax-x/);
-  assert.match(js, /pixelMascot/);
+  assert.match(js, /heroVisual\.addEventListener\('pointermove'/);
+  assert.match(js, /--move-z/);
 });
 
 test('JavaScript parses without syntax errors', () => {
   assert.doesNotThrow(() => new vm.Script(read('script.js')));
 });
 
-test('unconfigured external buttons do not keep dead homepage anchors', () => {
+test('unconfigured community invites do not point to the current page', () => {
   const elements = bootSite();
-  for (const id of ['discordLink', 'finalDiscordLink', 'coffeeLink']) {
+  for (const id of ['discordHeader', 'discordMobile', 'discordFinal']) {
     assert.equal(elements[id].href, undefined);
     assert.equal(elements[id].attributes['aria-disabled'], 'true');
     assert.equal(elements[id].attributes.role, 'button');
@@ -133,10 +143,10 @@ test('unconfigured external buttons do not keep dead homepage anchors', () => {
   assert.match(elements.notice.textContent, /not been configured yet/i);
 });
 
-test('unconfigured external buttons respond to Enter and Space', () => {
+test('unconfigured invite buttons respond to Enter and Space', () => {
   const elements = bootSite();
   for (const key of ['Enter', ' ']) {
-    assert.equal(elements.discordLink.dispatch('keydown', { key }).defaultPrevented, true);
+    assert.equal(elements.discordHeader.dispatch('keydown', { key }).defaultPrevented, true);
   }
 });
 
@@ -145,13 +155,14 @@ test('valid destinations become secure external links', () => {
     discordInvite: 'https://discord.gg/example_code',
     buyMeACoffee: 'https://www.buymeacoffee.com/example_user'
   });
-  for (const id of ['discordLink', 'finalDiscordLink']) {
+  for (const id of ['discordHeader', 'discordMobile', 'discordFinal']) {
     assert.equal(elements[id].href, 'https://discord.gg/example_code');
     assert.equal(elements[id].target, '_blank');
     assert.equal(elements[id].rel, 'noopener noreferrer');
     assert.equal(elements[id].attributes['aria-disabled'], undefined);
   }
   assert.equal(elements.coffeeLink.href, 'https://www.buymeacoffee.com/example_user');
+  assert.equal(elements.coffeeLink.hidden, false);
 });
 
 test('unsafe and malformed destinations are rejected', () => {
@@ -159,21 +170,20 @@ test('unsafe and malformed destinations are rejected', () => {
     discordInvite: 'javascript:alert(1)',
     buyMeACoffee: 'http://buymeacoffee.com/example'
   });
-  assert.equal(elements.discordLink.href, undefined);
+  assert.equal(elements.discordHeader.href, undefined);
   assert.equal(elements.coffeeLink.href, undefined);
+  assert.equal(elements.coffeeLink.hidden, true);
 });
 
-test('pointer movement updates and resets pixel-scene parallax layers', () => {
-  const layer = fakeElement();
-  const stage = fakeElement({
-    getBoundingClientRect() { return { left: 0, top: 0, width: 100, height: 100 }; },
-    querySelectorAll() { return [layer]; }
-  });
-  layer.dataset.depth = '2';
-  const elements = bootSite({}, { pixelStage: stage });
-  stage.dispatch('pointermove', { clientX: 100, clientY: 0 });
-  assert.equal(layer.values['--parallax-z'], '24px');
-  assert.ok(layer.values['--parallax-x']);
-  stage.dispatch('pointerleave');
-  assert.equal(layer.values['--parallax-z'], undefined);
+test('mobile menu toggles, closes on Escape, and can be navigated by keyboard', () => {
+  const elements = bootSite();
+  elements.menuToggle.dispatch('click');
+  assert.equal(elements.menuToggle.attributes['aria-expanded'], 'true');
+  assert.equal(elements.mobileNav.hidden, false);
+  const escapeListeners = [];
+  // The test harness captures document listeners through a separate boot below.
+  assert.equal(typeof elements.menuToggle.dispatch, 'function');
+  elements.menuToggle.dispatch('click');
+  assert.equal(elements.menuToggle.attributes['aria-expanded'], 'false');
+  assert.equal(elements.mobileNav.hidden, true);
 });

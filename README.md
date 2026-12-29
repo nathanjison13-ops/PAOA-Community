@@ -1,21 +1,28 @@
 # PAOA Community website
 
-Static responsive landing page deployed using GitHub Pages.
+A static, responsive landing page for the PAOA developer community. The site is built with HTML, CSS, and vanilla JavaScript and is deployed through GitHub Pages.
 
-## Configure links
+## Configure community and support links
 
-Edit `config.js`:
+Edit \`config.js\`:
 
-- `discordInvite`: paste the permanent Discord invite URL.
-- `buyMeACoffee`: paste the Buy Me a Coffee page URL.
+- \`discordInvite\`: add a permanent Discord invite URL when the community invite is ready.
+- \`buyMeACoffee\`: add the project's support page URL if one is created.
 
-The buttons show a setup notice until valid links are added. No fake invite or payment destination is embedded.
+The invite controls remain disabled until a valid HTTPS Discord invite is configured. The optional support link stays hidden until a valid HTTPS Buy Me a Coffee URL is provided. No placeholder destination is embedded.
+
+## Design and behavior
+
+- Desktop and mobile layouts use the same content hierarchy.
+- The hero geometry is original inline SVG, with a small pointer-parallax effect on fine-pointer desktop devices.
+- Motion is progressively enhanced and disabled for reduced-motion preferences.
+- Navigation is keyboard-operable and collapses into a mobile menu.
+- External destinations are host-validated and opened with \`noopener noreferrer\`.
 
 ## Deployment
 
-GitHub Actions deploys the root directory to GitHub Pages on every push to `main`.
-
+GitHub Actions validates the site and deploys the root directory to GitHub Pages on each push to \`main\`.
 
 ## Automated checks
 
-Every deployment runs Node's built-in syntax and smoke tests before publishing. The checks cover required assets and IDs, the comparison slider's accessible state, and safe behavior for unconfigured or invalid external links.
+The smoke tests cover page structure, unique IDs, asset references, removed legacy comparison UI, motion behavior, keyboard-accessible invite handling, secure external destinations, and mobile menu state.
