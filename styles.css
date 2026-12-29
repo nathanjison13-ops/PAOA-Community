@@ -433,3 +433,9 @@ footer{
 @media(max-width:600px){.pixel-section{width:calc(100% - 36px);padding:82px 0 90px}.pixel-layout{padding:38px 0 38px;gap:28px}.pixel-copy h2{font-size:clamp(39px,12vw,56px)}.pixel-description{font-size:13px}.pixel-meta{gap:12px;font-size:8px}.pixel-stage{min-height:430px;border-radius:20px}.pixel-mascot-wrap{top:11%;transform:translateX(-50%) scale(.82)}.pixel-console{left:5%;right:5%;bottom:7%;padding:0 13px 13px;min-height:132px}.pixel-console pre{font-size:9px}.pixel-console-top{font-size:8px}.pixel-coordinate{font-size:7px;left:6%}.pixel-scene-label{font-size:7px;right:6%}.pixel-bottom{align-items:flex-start;flex-direction:column}.pixel-bottom>div{font-size:8px}.pixel-bottom .ending-button{width:100%}}
 @media(max-width:380px){.pixel-stage{min-height:395px}.pixel-mascot-wrap{transform:translateX(-50%) scale(.72)}.pixel-console pre{font-size:8px}.pixel-float{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.pixel-art-layer,.pixel-mascot,.pixel-float,.pixel-cell,.terminal-caret{animation:none!important;transition:none!important}.pixel-stage{perspective:none}}
+
+/* Keep the 3D stage tilt separate from the depth offsets on its layers. */
+.pixel-stage{transform:perspective(1100px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .45s ease,border-color .45s ease}
+.pixel-stage [data-depth]{transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),var(--parallax-z,0px))}
+.pixel-stage .pixel-mascot-wrap[data-depth]{transform:translateX(-50%) translate3d(var(--parallax-x,0px),var(--parallax-y,0px),var(--parallax-z,0px))}
+@media(prefers-reduced-motion:reduce){.pixel-stage{perspective:none;transform:none}}

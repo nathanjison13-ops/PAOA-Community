@@ -296,7 +296,9 @@
         pixelStage.style.setProperty('--py', (y * 18).toFixed(1) + 'px');
         pixelStage.querySelectorAll('[data-depth]').forEach(layer => {
           const depth = Number(layer.dataset.depth) || 1;
-          layer.style.transform = 'translate3d(' + (x * depth * -7).toFixed(1) + 'px,' + (y * depth * -7).toFixed(1) + 'px,' + (depth * 12) + 'px)';
+          layer.style.setProperty('--parallax-x', (x * depth * -7).toFixed(1) + 'px');
+          layer.style.setProperty('--parallax-y', (y * depth * -7).toFixed(1) + 'px');
+          layer.style.setProperty('--parallax-z', (depth * 12) + 'px');
         });
       });
     }, { passive: true });
@@ -306,7 +308,11 @@
       pixelStage.style.setProperty('--tilt-y', '0deg');
       pixelStage.style.setProperty('--px', '0px');
       pixelStage.style.setProperty('--py', '0px');
-      pixelStage.querySelectorAll('[data-depth]').forEach(layer => { layer.style.transform = ''; });
+      pixelStage.querySelectorAll('[data-depth]').forEach(layer => {
+        layer.style.removeProperty('--parallax-x');
+        layer.style.removeProperty('--parallax-y');
+        layer.style.removeProperty('--parallax-z');
+      });
     }, { passive: true });
   }
 
