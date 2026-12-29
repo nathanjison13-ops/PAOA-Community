@@ -88,3 +88,47 @@ a:focus-visible{outline:2px solid #aeb8ff;outline-offset:5px}
 @media(max-width:390px){.coffee-link{font-size:9px}.hero-kicker{font-size:8px}.hero-wordmark{font-size:64px}.hero-footnote{gap:9px;font-size:7px}.section-topline{font-size:8px}.comparison{height:420px}.compare-pane{padding:14px 9px}.pane-content{width:calc(50% - 7px);gap:10px}.state-heading{font-size:7px}.editor-bar{gap:4px;font-size:6px}.editor-state{font-size:5px}.editor-window pre{font-size:6px;padding:13px 4px;line-height:2.7}.line-number{width:12px}.editor-footer{font-size:5px;padding:0 4px}.pane-note{font-size:7px}.compare-handle{width:35px;height:35px}.comparison-legend{font-size:6px}.terminal-caption{font-size:7px;gap:7px}footer>span:last-child{font-size:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+
+
+/* Visual polish: clearer depth, quieter detail, and a more deliberate rhythm. */
+.backdrop-shade{
+  background:
+    linear-gradient(rgba(160,180,224,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,180,224,.035) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 12%,rgba(151,170,255,.075),transparent 48%),
+    linear-gradient(180deg,rgba(5,9,16,.005),rgba(5,9,16,.025));
+  background-size:48px 48px,48px 48px,auto,auto;
+}
+.topbar{border-bottom-color:rgba(222,231,250,.095)}
+.brand{display:inline-flex;align-items:center;gap:2px;transition:letter-spacing .22s ease,opacity .22s ease}
+.brand:hover{letter-spacing:.21em;opacity:.9}
+.hero-content{animation:hero-arrive .85s cubic-bezier(.2,.75,.25,1) both}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.hero-wordmark{text-shadow:0 12px 60px rgba(7,13,26,.24),0 0 42px rgba(166,181,255,.08)}
+.hero-description{color:#c0cadb;text-wrap:pretty}
+.discord-button{border-radius:10px;position:relative;overflow:hidden}
+.discord-button::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.14) 48%,transparent 76%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
+.discord-button:hover::before{transform:translateX(120%)}
+.section-topline{color:#a5b1c7;border-bottom-color:rgba(222,231,250,.11)}
+.section-heading h2{text-shadow:0 5px 28px rgba(8,15,28,.16)}
+.section-heading p{color:#b0bbcf}
+.comparison{box-shadow:0 28px 90px rgba(8,16,29,.2),0 0 0 1px rgba(201,216,255,.025)}
+.compare-pane{padding-top:34px;padding-bottom:34px}
+.editor-window{border-radius:15px;box-shadow:0 18px 46px rgba(5,12,24,.19),inset 0 1px 0 rgba(255,255,255,.035)}
+.editor-bar{background:rgba(255,255,255,.018)}
+.editor-window pre{letter-spacing:-.025em}
+.pane-note{color:#d0d9e8}
+.comparison-legend{color:#a6b2c8}
+.ascii-section::before{opacity:.32}
+.ascii-section pre{color:#c5ceff;text-shadow:0 0 24px rgba(137,149,255,.28)}
+.terminal-caption{color:#bac5d8}
+footer{border-top-color:rgba(222,231,250,.11);color:#bac4d6}
+@media(max-width:760px){
+  .backdrop-shade{background-size:38px 38px,38px 38px,auto,auto}
+  .compare-pane{padding-top:18px;padding-bottom:18px}
+  .hero-content{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-content{animation:none}
+  .discord-button::before{display:none}
+}
