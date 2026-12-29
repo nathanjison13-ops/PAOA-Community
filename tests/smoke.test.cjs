@@ -19,7 +19,10 @@ function fakeElement(initial = {}) {
     attributes,
     values,
     dataset: {},
-    style: { setProperty(name, value) { values[name] = value; } },
+    style: {
+      setProperty(name, value) { values[name] = value; },
+      removeProperty(name) { delete values[name]; }
+    },
     classList: {
       names: new Set(),
       add(name) { this.names.add(name); },
@@ -45,27 +48,29 @@ function fakeElement(initial = {}) {
   };
 }
 
-function bootSite(config = {}) {
+function bootSite(config = {}, extras = {}) {
   const ids = {
     notice: fakeElement(),
     discordLink: fakeElement({ href: '#', target: '_blank' }),
     finalDiscordLink: fakeElement({ href: '#', target: '_blank' }),
     coffeeLink: fakeElement({ href: '#', target: '_blank' }),
-    comparison: fakeElement(),
-    compareSlider: fakeElement({ value: '50' }),
     codeBackdrop: null,
-    asciiArt: fakeElement()
+    asciiArt: null,
+    pixelStage: null,
+    pixelMascot: null,
+    ...extras
   };
   const document = {
     hidden: false,
     getElementById(id) { return Object.prototype.hasOwnProperty.call(ids, id) ? ids[id] : null; },
+    querySelectorAll() { return []; },
     addEventListener() {}
   };
   const window = {
     PAOA_CONFIG: config,
     matchMedia(query) {
       return {
-        matches: query.includes('prefers-color-scheme: light'),
+        matches: query.includes('hover:hover') && query.includes('pointer:fine'),
         addEventListener() {},
         addListener() {}
       };
@@ -73,39 +78,48 @@ function bootSite(config = {}) {
     clearTimeout() {},
     setTimeout() { return 1; },
     setInterval() { return 1; },
-    addEventListener() {}
+    addEventListener() {},
+    requestAnimationFrame(callback) { callback(16); return 1; },
+    cancelAnimationFrame() {}
   };
-  vm.runInNewContext(read('script.js'), { window, document, URL, Date, console }, { filename: 'script.js' });
+  vm.runInNewContext(read('script.js'), {
+    window, document, URL, Date, console,
+    requestAnimationFrame: callback => callback(16),
+    cancelAnimationFrame() {}
+  }, { filename: 'script.js' });
   return ids;
 }
 
-test('HTML assets exist and IDs are unique', () => {
+test('HTML uses the pixel section and has unique IDs', () => {
   const html = read('index.html');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
-  for (const id of ['discordLink', 'finalDiscordLink', 'coffeeLink', 'comparison', 'compareSlider', 'comparisonDescription', 'notice']) {
+  for (const id of ['discordLink', 'finalDiscordLink', 'coffeeLink', 'pixelStage', 'pixelMascot', 'asciiArt', 'pixelTitle', 'notice']) {
     assert.ok(ids.includes(id), 'missing required element #' + id);
   }
+  assert.match(html, /pixel-section/);
+  assert.doesNotMatch(html, /compare-section|compareSlider|comparisonDescription|Before\s*\/\s*After/);
   assert.match(html, /styles\.css\?v=/);
   assert.match(html, /script\.js\?v=/);
-  assert.match(html, /aria-describedby="comparisonDescription"/);
-  assert.match(read('styles.css'), /\.comparison:focus-within/, 'keyboard focus must be visible on the comparison panel');
-  assert.match(read('styles.css'), /font-size:10px/, 'coffee link sizing must remain compact');
   assert.ok(fs.existsSync(path.join(root, 'config.js')));
   assert.ok(fs.existsSync(path.join(root, 'styles.css')));
 });
 
-test('JavaScript parses without syntax errors', () => {
-  assert.doesNotThrow(() => new vm.Script(read('script.js')));
+test('pixel scene includes 3D parallax, reveal transitions, and reduced-motion support', () => {
+  const css = read('styles.css');
+  const js = read('script.js');
+  assert.match(css, /\.pixel-stage\{transform:perspective/);
+  assert.match(css, /\.pixel-stage \[data-depth\]/);
+  assert.match(css, /\.reveal\.is-visible/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(js, /IntersectionObserver/);
+  assert.match(js, /pixelStage\.addEventListener\('pointermove'/);
+  assert.match(js, /--parallax-x/);
+  assert.match(js, /pixelMascot/);
 });
 
-test('comparison slider updates its visible split and accessible value', () => {
-  const elements = bootSite();
-  elements.compareSlider.value = '73';
-  elements.compareSlider.dispatch('input');
-  assert.equal(elements.comparison.values['--split'], '73%');
-  assert.equal(elements.compareSlider.attributes['aria-valuetext'], 'Before 73 percent, after 27 percent');
-  assert.equal(elements.comparison.dataset.theme, 'light');
+test('JavaScript parses without syntax errors', () => {
+  assert.doesNotThrow(() => new vm.Script(read('script.js')));
 });
 
 test('unconfigured external buttons do not keep dead homepage anchors', () => {
@@ -147,4 +161,19 @@ test('unsafe and malformed destinations are rejected', () => {
   });
   assert.equal(elements.discordLink.href, undefined);
   assert.equal(elements.coffeeLink.href, undefined);
+});
+
+test('pointer movement updates and resets pixel-scene parallax layers', () => {
+  const layer = fakeElement();
+  const stage = fakeElement({
+    getBoundingClientRect() { return { left: 0, top: 0, width: 100, height: 100 }; },
+    querySelectorAll() { return [layer]; }
+  });
+  layer.dataset.depth = '2';
+  const elements = bootSite({}, { pixelStage: stage });
+  stage.dispatch('pointermove', { clientX: 100, clientY: 0 });
+  assert.equal(layer.values['--parallax-z'], '24px');
+  assert.ok(layer.values['--parallax-x']);
+  stage.dispatch('pointerleave');
+  assert.equal(layer.values['--parallax-z'], undefined);
 });
