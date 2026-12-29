@@ -25,9 +25,9 @@ body {
   position: fixed;
   z-index: -4;
   inset: -18px;
-  background-image: url('https://images.unsplash.com/photo-1719400471588-575b23e27bd7?auto=format&fit=crop&w=2400&q=85');
+  background-image: url('https://images.unsplash.com/photo-1753715613434-9c7cb58876b9?auto=format&fit=crop&w=2400&q=85');
   background-size: cover;
-  background-position: center 46%;
+  background-position: center 48%;
   filter: blur(10px);
   transform: scale(1.035);
   animation: slow-drift 34s ease-in-out infinite alternate;
@@ -39,8 +39,8 @@ body {
   z-index: -3;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(5, 7, 13, .76), rgba(5, 7, 13, .53) 48%, rgba(5, 7, 13, .76)),
-    linear-gradient(180deg, rgba(5, 7, 13, .24), rgba(5, 7, 13, .48) 65%, rgba(5, 7, 13, .82));
+    linear-gradient(90deg, rgba(5, 7, 13, .68), rgba(5, 7, 13, .43) 48%, rgba(5, 7, 13, .68)),
+    linear-gradient(180deg, rgba(5, 7, 13, .18), rgba(5, 7, 13, .35) 65%, rgba(5, 7, 13, .72));
 }
 
 .ambient-grid {
@@ -48,7 +48,7 @@ body {
   z-index: -2;
   inset: 0;
   pointer-events: none;
-  opacity: .14;
+  opacity: .07;
   background-image:
     linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
@@ -161,10 +161,10 @@ main {
   text-align: center;
   border: 1px solid rgba(255,255,255,.2);
   border-radius: 20px;
-  background: linear-gradient(145deg, rgba(9,12,20,.76), rgba(9,12,20,.62));
+  background: rgba(15, 23, 42, .70);
   box-shadow: 0 28px 100px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.09);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   position: relative;
   z-index: 1;
 }
@@ -189,20 +189,6 @@ main {
   box-shadow: 0 0 12px rgba(124,240,168,.85);
   animation: status-pulse 2.3s ease-in-out infinite;
 }
-
-.discord-emblem {
-  width: 72px;
-  height: 72px;
-  margin: 25px auto 16px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.21);
-  border-radius: 19px;
-  background: linear-gradient(145deg, #6875ff, #4752c4);
-  box-shadow: 0 12px 35px rgba(88,101,242,.32);
-}
-
-.discord-emblem svg { width: 44px; fill: white; }
 
 .hero-kicker {
   margin: 0 0 12px;
@@ -254,6 +240,9 @@ main {
   box-shadow: 0 15px 38px rgba(88,101,242,.42);
 }
 
+.discord-button:focus-visible, .coffee-button:focus-visible { outline: 3px solid rgba(88,101,242,.7); outline-offset: 3px; }
+.discord-button:active { background: #3c45a5; transform: translateY(0); }
+
 .button-arrow { margin-left: 8px; font-size: 17px; }
 
 .hero-meta {
@@ -284,7 +273,7 @@ main {
   background: rgba(9,12,20,.6);
   box-shadow: 0 18px 48px rgba(0,0,0,.26);
   backdrop-filter: blur(7px);
-  opacity: .78;
+  opacity: .36;
   animation: float 8s ease-in-out infinite;
 }
 
@@ -373,15 +362,11 @@ footer {
   main { min-height: calc(100svh - 125px); padding: 26px 15px 36px; }
   .hero { min-height: 590px; }
   .hero-card { padding: 38px 22px 31px; border-radius: 16px; }
-  .discord-emblem { width: 64px; height: 64px; }
   .hero h1 { font-size: clamp(37px, 10vw, 54px); }
   .hero-copy { font-size: 12px; }
   .discord-button { width: 100%; max-width: 330px; min-height: 52px; font-size: 12px; }
   .hero-meta { flex-wrap: wrap; gap: 9px; font-size: 8px; }
-  .code-float { width: 175px; opacity: .57; }
-  .code-float-left { top: 8px; left: -8px; }
-  .code-float-right { right: -8px; bottom: 5px; }
-  .code-float pre { font-size: 8px; padding: 9px; }
+  .code-float { display: none; }
   footer { width: calc(100% - 34px); min-height: 58px; flex-wrap: wrap; justify-content: center; gap: 7px 16px; padding: 10px 0; }
   .footer-message { display: none; }
   .photo-background { background-position: 57% center; }
