@@ -10,7 +10,7 @@ The visual identity uses exactly three brand colors:
 - Support B: Deep Pine \`#1A382B\`
 - Accent: Coral \`#FF7A59\`
 
-The page background and foreground transition between Sage Mist and Deep Pine as themed sections pass through the center of the viewport. Coral is reserved for high-attention moments and primary actions.
+A consistent inline SVG icon set uses a shared 24 px outline grid, rounded strokes, and accessible decorative-icon handling.\n\nThe page background and foreground transition between Soft Peach and Ultramarine as themed sections pass through the center of the viewport. Electric Lime is reserved for high-attention moments and primary actions.
 
 ## Motion and loading
 

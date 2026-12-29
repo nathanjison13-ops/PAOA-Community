@@ -150,7 +150,7 @@
       if (active) {
         document.body.dataset.theme = active.target.dataset.theme;
         const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute('content', active.target.dataset.theme === 'pine' ? '#1A382B' : '#F0F4F1');
+        if (themeColor) themeColor.setAttribute('content', active.target.dataset.theme === 'blue' ? '#1826A8' : '#FFF0E6');
       }
     }, { threshold: 0, rootMargin: '-42% 0px -42% 0px' });
     themeSections.forEach(section => themeObserver.observe(section));

@@ -16,19 +16,35 @@ test('homepage has unique IDs and all redesign sections', () => {
   for (const id of ['skeletonScreen', 'scrollProgress', 'siteHeader', 'heroTitle', 'heroArt', 'why', 'participate', 'values', 'connect', 'discordHeader', 'discordMobile', 'discordFinal', 'coffeeLink', 'notice']) {
     assert.ok(ids.includes(id), 'missing required element #' + id);
   }
-  assert.match(html, /data-theme="sage"/);
-  assert.match(html, /data-theme="pine"/);
+  assert.match(html, /data-theme="peach"/);
+  assert.match(html, /data-theme="blue"/);
   assert.match(html, /class="skeleton-screen"/);
   assert.doesNotMatch(html, /compareSlider|pixel-section|hero-wordmark/);
 });
 
-test('the brand palette has exactly two support colors and one coral accent', () => {
+test('the brand palette has exactly two support colors and one lime accent', () => {
   const css = read('styles.css');
-  assert.match(css, /--support-a:#F0F4F1/i);
-  assert.match(css, /--support-b:#1A382B/i);
-  assert.match(css, /--accent:#FF7A59/i);
+  assert.match(css, /--support-a:#FFF0E6/i);
+  assert.match(css, /--support-b:#1826A8/i);
+  assert.match(css, /--accent:#D8FF3E/i);
   const colors = [...new Set([...css.matchAll(/#(?:[0-9a-f]{6})/gi)].map(match => match[0].toUpperCase()))].sort();
-  assert.deepEqual(colors, ['#1A382B', '#F0F4F1', '#FF7A59'].sort());
+  assert.deepEqual(colors, ['#FFF0E6', '#1826A8', '#D8FF3E'].sort());
+});
+
+test('all icons use one accessible inline SVG system', () => {
+  const html = read('index.html');
+  const icons = [...html.matchAll(/<svg\\b([^>]*)>/g)];
+  assert.ok(icons.length >= 15, 'expected a complete icon set');
+  for (const [, attributes] of icons) {
+    assert.match(attributes, /viewBox="0 0 24 24"/);
+    assert.match(attributes, /aria-hidden="true"/);
+    assert.match(attributes, /focusable="false"/);
+  }
+  assert.doesNotMatch(html, /[↗↓↘✳✦]/u, 'avoid inconsistent text-glyph icons');
+  const css = read('styles.css');
+  assert.match(css, /stroke-width:2/);
+  assert.match(css, /stroke-linecap:round/);
+  assert.match(css, /stroke-linejoin:round/);
 });
 
 test('CSS includes responsive behavior and motion preferences', () => {
@@ -51,8 +67,8 @@ test('support and accent colors meet readable contrast targets', () => {
     const values = [linear(a), linear(b)].sort((x, y) => y - x);
     return (values[0] + 0.05) / (values[1] + 0.05);
   };
-  assert.ok(contrast('#F0F4F1', '#1A382B') >= 7, 'support colors should exceed WCAG AAA normal-text contrast');
-  assert.ok(contrast('#FF7A59', '#1A382B') >= 4.5, 'accent button text should meet WCAG AA');
+  assert.ok(contrast('#FFF0E6', '#1826A8') >= 7, 'support colors should exceed WCAG AAA normal-text contrast');
+  assert.ok(contrast('#D8FF3E', '#1826A8') >= 4.5, 'accent button text should meet WCAG AA');
 });
 
 test('JavaScript parses without syntax errors', () => {
@@ -119,7 +135,7 @@ function bootSite(config = {}) {
   const documentListeners = Object.create(null);
   const document = {
     hidden:false,
-    body:{dataset:{theme:'sage'},classList:{toggle(){}},},
+    body:{dataset:{theme:'peach'},classList:{toggle(){}},},
     documentElement:{scrollHeight:1000},
     fonts:{ready:Promise.resolve()},
     getElementById(id){return elements[id] || null;},
