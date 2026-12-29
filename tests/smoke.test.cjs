@@ -27,7 +27,8 @@ test('the brand palette has exactly two support colors and one coral accent', ()
   assert.match(css, /--support-a:#F0F4F1/i);
   assert.match(css, /--support-b:#1A382B/i);
   assert.match(css, /--accent:#FF7A59/i);
-  assert.doesNotMatch(css, /#(?:[0-9a-f]{6})/gi, match => false);
+  const colors = [...new Set([...css.matchAll(/#(?:[0-9a-f]{6})/gi)].map(match => match[0].toUpperCase()))].sort();
+  assert.deepEqual(colors, ['#1A382B', '#F0F4F1', '#FF7A59'].sort());
 });
 
 test('CSS includes responsive behavior and motion preferences', () => {
@@ -38,6 +39,20 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /background-color var\(--color-speed\)/);
   assert.match(css, /@keyframes hero-enter/);
   assert.match(css, /@keyframes ticker-scroll/);
+});
+
+test('support and accent colors meet readable contrast targets', () => {
+  const linear = hex => {
+    const parts = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255);
+    const channel = value => value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    return 0.2126 * channel(parts[0]) + 0.7152 * channel(parts[1]) + 0.0722 * channel(parts[2]);
+  };
+  const contrast = (a, b) => {
+    const values = [linear(a), linear(b)].sort((x, y) => y - x);
+    return (values[0] + 0.05) / (values[1] + 0.05);
+  };
+  assert.ok(contrast('#F0F4F1', '#1A382B') >= 7, 'support colors should exceed WCAG AAA normal-text contrast');
+  assert.ok(contrast('#FF7A59', '#1A382B') >= 4.5, 'accent button text should meet WCAG AA');
 });
 
 test('JavaScript parses without syntax errors', () => {

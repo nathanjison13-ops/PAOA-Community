@@ -346,3 +346,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
   .skeleton-art{width:78%}
   .skeleton-rail{margin:5px 0 55px}
 }
+
+
+/* Pause continuous decorative movement when the tab is not visible. */
+body.page-hidden .art-orbit,
+body.page-hidden .art-shape,
+body.page-hidden .art-float,
+body.page-hidden .art-spark,
+body.page-hidden .ticker-track,
+body.page-hidden .connect-ring,
+body.page-hidden .connect-orb {
+  animation-play-state: paused !important;
+}
