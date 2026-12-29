@@ -358,3 +358,34 @@ body.page-hidden .connect-ring,
 body.page-hidden .connect-orb {
   animation-play-state: paused !important;
 }
+
+
+/* Use coral as a highlight surface, not low-contrast copy. */
+.hero-title em,
+.section-title em,
+.manifesto-title em {
+  position: relative;
+  color: var(--page-text);
+  font-style: normal;
+  background: linear-gradient(
+    to bottom,
+    transparent 69%,
+    var(--accent) 69%,
+    var(--accent) 91%,
+    transparent 91%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.section-kicker span,
+.value-index,
+.manifesto-stamp b,
+.manifesto-stamp strong {
+  color: var(--page-text);
+}
+.footer-links a:hover {
+  color: var(--page-text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
