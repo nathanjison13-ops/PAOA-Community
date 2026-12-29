@@ -188,7 +188,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .hero-enter:nth-child(3){animation-delay:.34s}
 .hero-enter:nth-child(4){animation-delay:.46s}
 .hero-enter:nth-child(5){animation-delay:.55s}
-.art-layer{will-change:transform}
+.art-layer{will-change:translate;translate:var(--pointer-x,0px) var(--pointer-y,0px)}
 @keyframes hero-enter{to{opacity:1;transform:translateY(0)}}
 @keyframes float-card{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-14px,0) rotate(2deg)}}
 @keyframes shape-float{0%,100%{translate:0 0}50%{translate:0 -15px}}

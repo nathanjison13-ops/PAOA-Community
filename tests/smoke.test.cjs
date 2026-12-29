@@ -151,8 +151,7 @@ function bootSite(config = {}) {
     setTimeout(callback){timeouts.push(callback);return timeouts.length;},
     addEventListener(type,callback){(windowListeners[type] ||= []).push(callback);},
     requestAnimationFrame(callback){callback(16);return 1;},
-    cancelAnimationFrame(){},
-    IntersectionObserver:undefined
+    cancelAnimationFrame(){}
   };
   vm.runInNewContext(read('script.js'),{
     window,document,URL,Promise,IntersectionObserver:window.IntersectionObserver,
