@@ -132,3 +132,38 @@ footer{border-top-color:rgba(222,231,250,.11);color:#bac4d6}
   .hero-content{animation:none}
   .discord-button::before{display:none}
 }
+
+
+/* Keep keyboard focus visible even though the native range input is transparent. */
+.comparison:focus-within{
+  outline:2px solid #aebaff;
+  outline-offset:5px;
+}
+.comparison:focus-within .compare-handle{
+  box-shadow:0 0 0 4px rgba(174,186,255,.22),0 7px 26px rgba(7,15,28,.28);
+}
+.sr-only{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+.coffee-link{
+  border:0;
+  padding:0;
+  background:transparent;
+  font:inherit;
+  cursor:pointer;
+}
+.discord-button{
+  font-family:inherit;
+  cursor:pointer;
+}
+@media(prefers-reduced-motion:reduce){
+  .comparison:focus-within .compare-handle{box-shadow:0 7px 26px rgba(7,15,28,.28)}
+}

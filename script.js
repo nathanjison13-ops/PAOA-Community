@@ -13,30 +13,70 @@
     noticeTimer = window.setTimeout(() => notice.classList.remove('show'), 3200);
   }
 
-  ['discordLink', 'finalDiscordLink'].forEach(id => {
-    const link = document.getElementById(id);
-    if (!link) return;
-    if (config.discordInvite && /^https:\/\/(discord\.gg|discord\.com\/invite)\//i.test(config.discordInvite)) {
-      link.href = config.discordInvite;
-    } else {
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        showNotice('The Discord invite will be connected when the server is ready.');
-      });
-    }
-  });
-
-  const coffee = document.getElementById('coffeeLink');
-  if (coffee) {
-    if (config.buyMeACoffee && /^https:\/\/(www\.)?buymeacoffee\.com\//i.test(config.buyMeACoffee)) {
-      coffee.href = config.buyMeACoffee;
-    } else {
-      coffee.addEventListener('click', event => {
-        event.preventDefault();
-        showNotice('The Buy Me a Coffee link has not been added yet.');
-      });
+  function isDiscordInvite(value) {
+    if (typeof value !== 'string') return false;
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === 'https:' && (
+        (url.hostname === 'discord.gg' && /^\/[a-z0-9_-]+\/?$/i.test(url.pathname)) ||
+        (url.hostname === 'discord.com' && /^\/invite\/[a-z0-9_-]+\/?$/i.test(url.pathname))
+      );
+    } catch {
+      return false;
     }
   }
+
+  function isBuyMeACoffeeUrl(value) {
+    if (typeof value !== 'string') return false;
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === 'https:' &&
+        (url.hostname === 'buymeacoffee.com' || url.hostname === 'www.buymeacoffee.com') &&
+        /^\/[a-z0-9_-]+\/?$/i.test(url.pathname);
+    } catch {
+      return false;
+    }
+  }
+
+  function configureExternalLink(id, value, isValid, message) {
+    const link = document.getElementById(id);
+    if (!link) return;
+
+    if (isValid(value)) {
+      link.href = value.trim();
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.removeAttribute('role');
+      link.removeAttribute('tabindex');
+      link.removeAttribute('aria-disabled');
+      return;
+    }
+
+    // Avoid leaving an unconfigured CTA pointing back to this page with href="#".
+    link.removeAttribute('href');
+    link.removeAttribute('target');
+    link.removeAttribute('rel');
+    link.setAttribute('role', 'button');
+    link.setAttribute('tabindex', '0');
+    link.setAttribute('aria-disabled', 'true');
+
+    const explainUnavailable = event => {
+      event.preventDefault();
+      showNotice(message);
+    };
+    link.addEventListener('click', explainUnavailable);
+    link.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      explainUnavailable(event);
+    });
+  }
+
+  configureExternalLink('discordLink', config.discordInvite, isDiscordInvite,
+    'The Discord invite has not been configured yet.');
+  configureExternalLink('finalDiscordLink', config.discordInvite, isDiscordInvite,
+    'The Discord invite has not been configured yet.');
+  configureExternalLink('coffeeLink', config.buyMeACoffee, isBuyMeACoffeeUrl,
+    'The Buy Me a Coffee link has not been configured yet.');
 
   // Type code character-by-character in fixed positions. Nothing drifts or rocks.
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

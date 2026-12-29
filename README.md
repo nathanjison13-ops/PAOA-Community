@@ -14,3 +14,8 @@ The buttons show a setup notice until valid links are added. No fake invite or p
 ## Deployment
 
 GitHub Actions deploys the root directory to GitHub Pages on every push to `main`.
+
+
+## Automated checks
+
+Every deployment runs Node's built-in syntax and smoke tests before publishing. The checks cover required assets and IDs, the comparison slider's accessible state, and safe behavior for unconfigured or invalid external links.
