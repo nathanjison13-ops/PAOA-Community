@@ -2,10 +2,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--white);font-family:Manrope,system-ui,sans-serif}
-#codeBackdrop{position:fixed;inset:0;width:100%;height:100%;z-index:-3;display:block;background:#07090e}
-.backdrop-shade{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,12,.36),rgba(5,7,12,.20) 42%,rgba(5,7,12,.72)),linear-gradient(90deg,rgba(5,7,12,.46),transparent 50%,rgba(5,7,12,.46))}
-.backdrop-vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 180px 35px rgba(0,0,0,.52)}
+#codeBackdrop{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:#07090e;pointer-events:none}
+.backdrop-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,12,.20),rgba(5,7,12,.08) 42%,rgba(5,7,12,.42)),linear-gradient(90deg,rgba(5,7,12,.20),transparent 50%,rgba(5,7,12,.20))}
+.backdrop-vignette{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 180px 35px rgba(0,0,0,.35)}
 .topbar{height:72px;width:min(100% - 64px,1280px);margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.13);position:relative;z-index:3}
+main,footer{position:relative;z-index:3}
 .brand{color:#f3f5ff;text-decoration:none;font-size:16px;font-weight:800;letter-spacing:.16em}.brand span{color:#aab4ff}
 .coffee-link{display:inline-flex;align-items:center;gap:9px;color:#e5e9f5;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.03em;opacity:.82;transition:opacity .2s,color .2s}.coffee-link:hover{opacity:1;color:#fff}.coffee-link svg{width:15px;height:15px;fill:none;stroke:#f2c98c;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.coffee-link>span:last-child{color:#b8c1ff;font-size:14px}
 .hero{min-height:calc(100svh - 72px);display:grid;place-items:center;padding:30px 24px 70px;position:relative}
