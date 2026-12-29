@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080a10">
-  <meta name="description" content="Join the PAOA developer community. Share projects, learn, collaborate, and build together.">
+  <meta name="description" content="PAOA Community is a place for developers to share projects, learn, collaborate, and build together.">
   <title>PAOA Community</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,8 @@
 <body>
   <div class="photo-background" aria-hidden="true"></div>
   <div class="photo-overlay" aria-hidden="true"></div>
-  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-left" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-right" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="#" aria-label="PAOA Community home">
@@ -23,7 +24,10 @@
     </a>
 
     <a class="coffee-button" id="coffeeLink" href="#" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 4v2M11 3v3M15 4v2"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/>
+        <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 4v2M11 3v3M15 4v2"/>
+      </svg>
       <span>Buy Me a Coffee</span>
       <span class="external-arrow">↗</span>
     </a>
@@ -31,47 +35,43 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-card">
-        <div class="server-eyebrow"><span class="status-dot"></span> PAOA COMMUNITY SERVER</div>
+      <div class="hero-panel">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PAOA COMMUNITY <span class="eyebrow-divider">/</span> FOR DEVELOPERS</p>
 
-        <p class="hero-kicker">A PLACE FOR PEOPLE WHO BUILD</p>
-        <h1 id="hero-title">PAOA <span>Community</span></h1>
-        <p class="hero-copy">Code, create, learn, and connect with other developers. Share what you're building, get feedback, and grow alongside the community.</p>
+        <h1 id="hero-title">For people<br>who <span>love to build.</span></h1>
 
-        <a class="discord-button" id="discordLink" href="#" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 6.5a16 16 0 0 0-4-1.3l-.5 1a14 14 0 0 0-6 0l-.5-1a16 16 0 0 0-4 1.3C2 10.2 1.3 13.8 1.7 17.4a16 16 0 0 0 5 2.5l1.1-1.7-1.7-.8.4-.3a11 11 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16 16 0 0 0 5-2.5c.5-4.2-.7-7.7-2.8-10.9ZM8.8 14.8c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Zm6.4 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Z"/></svg>
-          <span>Join the Discord server</span>
-          <span class="button-arrow">↗</span>
+        <p class="hero-copy">
+          Share what you're making. Get unstuck. Learn alongside developers
+          who enjoy building things as much as you do.
+        </p>
+
+        <a class="discord-button" id="discordLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Join PAOA Community on Discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.5 6.5a16 16 0 0 0-4-1.3l-.5 1a14 14 0 0 0-6 0l-.5-1a16 16 0 0 0-4 1.3C2 10.2 1.3 13.8 1.7 17.4a16 16 0 0 0 5 2.5l1.1-1.7-1.7-.8.4-.3a11 11 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16 16 0 0 0 5-2.5c.5-4.2-.7-7.7-2.8-10.9ZM8.8 14.8c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Zm6.4 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Z"/>
+          </svg>
+          <span>Discord</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
         </a>
 
-        <div class="hero-meta">
-          <span>DEVELOPMENT</span><i></i><span>PROJECTS</span><i></i><span>COLLABORATION</span>
+        <div class="hero-divider"></div>
+
+        <div class="hero-footer">
+          <span>BUILD</span>
+          <i></i>
+          <span>SHARE</span>
+          <i></i>
+          <span>IMPROVE</span>
         </div>
       </div>
 
-      <div class="code-float code-float-left" aria-hidden="true">
-        <div class="code-window-top"><span></span><span></span><span></span><b>community.ts</b></div>
-        <pre><span class="code-purple">const</span> community = {
-  <span class="code-blue">name</span>: <span class="code-green">'PAOA'</span>,
-  <span class="code-blue">people</span>: <span class="code-orange">'builders'</span>,
-  <span class="code-blue">status</span>: <span class="code-green">'growing'</span>
-};<span class="cursor">_</span></pre>
-      </div>
-
-      <div class="code-float code-float-right" aria-hidden="true">
-        <div class="code-window-top"><span></span><span></span><span></span><b>terminal</b></div>
-        <pre><span class="code-green">✓</span> build complete
-<span class="code-green">✓</span> ideas shared
-<span class="code-green">✓</span> new friends
-<span class="terminal-cursor">▌</span></pre>
-      </div>
+      <p class="hero-caption">A community for projects, ideas, and real progress.</p>
     </section>
   </main>
 
   <footer>
     <span class="footer-brand">PAOA<span>.</span></span>
-    <span class="footer-message">BUILT BY DEVELOPERS, FOR DEVELOPERS.</span>
-    <a class="photo-credit" href="https://unsplash.com/photos/programmer-coding-at-a-desk-with-several-monitors-bWVBCDtTRJI" target="_blank" rel="noopener noreferrer">Background photo by Jakub Żerdzicki / Unsplash</a>
+    <span class="footer-note">BUILT FOR PEOPLE WHO BUILD.</span>
+    <a class="photo-credit" href="https://unsplash.com/photos/programmer-coding-at-a-desk-with-several-monitors-bWVBCDtTRJI" target="_blank" rel="noopener noreferrer">Photo by Jakub Żerdzicki / Unsplash</a>
   </footer>
 
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
