@@ -64,7 +64,7 @@
       baseLayer.width = canvas.width;
       baseLayer.height = canvas.height;
       baseContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      baseContext.fillStyle = '#26384f';
+      baseContext.fillStyle = '#24354b';
       baseContext.fillRect(0, 0, width, height);
 
       const cell = 38;
