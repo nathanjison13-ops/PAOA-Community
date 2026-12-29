@@ -66,6 +66,7 @@ function bootSite(config = {}, extras = {}) {
   const document = {
     hidden: false,
     getElementById(id) { return Object.prototype.hasOwnProperty.call(ids, id) ? ids[id] : null; },
+    querySelector() { return null; },
     querySelectorAll(selector) {
       if (selector === '.invite-trigger') return [ids.discordHeader, ids.discordMobile, ids.discordFinal].filter(Boolean);
       if (selector === '.reveal') return [];

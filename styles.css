@@ -248,3 +248,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue-soft);outline-
   .scene-layer{translate:none!important}
   .hero-visual{transform:none!important}
 }
+
+
+/* The stage itself tilts slightly; the SVG and readout remain independently layered. */
+.hero-visual{
+  transform:perspective(1200px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));
+  transform-style:preserve-3d;
+  transition:transform .18s ease-out,border-color .25s ease;
+}
+@media(max-width:900px){.hero-visual{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-visual{transform:none!important}}
