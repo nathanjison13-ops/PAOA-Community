@@ -64,7 +64,7 @@
       baseLayer.width = canvas.width;
       baseLayer.height = canvas.height;
       baseContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      baseContext.fillStyle = '#07090e';
+      baseContext.fillStyle = '#101827';
       baseContext.fillRect(0, 0, width, height);
 
       const cell = 38;
@@ -74,7 +74,7 @@
         for (let column = 0; column < pixelColumns; column++) {
           const seed = (column * 92821 + row * 68917 + column * row * 31) % 101;
           if (seed < 7) {
-            baseContext.globalAlpha = 0.09 + (seed % 4) * 0.022;
+            baseContext.globalAlpha = 0.17 + (seed % 4) * 0.035;
             baseContext.fillStyle = seed % 2 ? '#9daeff' : '#8bd9b5';
             baseContext.fillRect(column * cell + 7 + (seed % 9), row * cell + 8 + (seed % 11), 2 + (seed % 2), 2 + (seed % 2));
           }
@@ -83,7 +83,7 @@
       const markers = ['{ }', '</>', '0x', '::', '[]', '=>'];
       baseContext.font = '11px "DM Mono", monospace';
       markers.forEach((marker, index) => {
-        baseContext.globalAlpha = 0.12;
+        baseContext.globalAlpha = 0.23;
         baseContext.fillStyle = colors[index % colors.length];
         baseContext.fillText(marker, 42 + ((index * 173) % Math.max(1, width - 70)), 100 + ((index * 137) % Math.max(1, height - 120)));
       });
@@ -130,7 +130,7 @@
       context.font = '10px "DM Mono", monospace';
       context.textBaseline = 'middle';
       slots.forEach(slot => {
-        context.globalAlpha = 0.16;
+        context.globalAlpha = 0.27;
         context.fillStyle = slot.color;
         context.fillText(slot.text, slot.x, slot.y);
       });
@@ -162,16 +162,16 @@
         if (!visibleCharacters) continue;
 
         const typedText = slot.text.slice(0, visibleCharacters);
-        context.globalAlpha = 0.18;
+        context.globalAlpha = 0.34;
         context.fillStyle = '#65728a';
         context.fillText('>', slot.x - 12, slot.y);
-        context.globalAlpha = 0.20;
+        context.globalAlpha = 0.36;
         context.fillStyle = slot.color;
         context.fillText(typedText, slot.x, slot.y, slot.width);
 
         if (visibleCharacters < slot.text.length) {
           const caretX = slot.x + context.measureText(typedText).width + 2;
-          context.globalAlpha = 0.3;
+          context.globalAlpha = 0.48;
           context.fillStyle = '#bac7ff';
           context.fillRect(caretX, slot.y - 5, 1, 10);
         }
