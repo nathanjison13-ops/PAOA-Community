@@ -29,10 +29,32 @@ main,footer{position:relative;z-index:3}
 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:31px 0 23px}
 .section-heading h2{margin:0;color:#f0f3ff;font-size:clamp(27px,4vw,42px);font-weight:600;letter-spacing:-.055em}.section-heading h2 span{color:#8291b0;font-weight:400;padding:0 5px}
 .section-heading p{margin:0 0 5px;color:#929fb5;font-size:11px}
-.comparison{--split:50%;position:relative;isolation:isolate;height:clamp(365px,47vw,535px);overflow:hidden;background:#0a0e17;border-top:1px solid rgba(255,255,255,.17);border-bottom:1px solid rgba(255,255,255,.17);box-shadow:0 25px 90px rgba(0,0,0,.18)}
+.comparison{--split:50%;position:relative;isolation:isolate;height:clamp(365px,47vw,535px);overflow:hidden;border:1px solid rgba(190,202,255,.17);border-radius:28px;background:#0a0e17;box-shadow:0 25px 90px rgba(0,0,0,.22);transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
 .compare-pane{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(22px,5vw,64px);overflow:hidden}
 .after-pane{background:radial-gradient(ellipse at 75% 48%,rgba(85,111,205,.18),transparent 55%),linear-gradient(110deg,#0b101b,#0d1420 75%,#101827)}
-.before-pane{z-index:2;background:radial-gradient(ellipse at 23% 48%,rgba(112,124,157,.10),transparent 55%),linear-gradient(110deg,#11151e,#0b0e15 78%);clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.before-pane{z-index:2;background:radial-gradient(ellipse at 23% 48%,rgba(112,124,157,.10),transparent 55%),linear-gradient(110deg,#11151e,#0b0e15 78%);clip-path:inset(0 calc(100% - var(--split)) 0 0 round 28px 0 0 28px)}
+
+/* The comparison panel follows the phone appearance; local clock is the fallback. */
+.comparison[data-theme="light"]{color:#1c2940;background:#f8faff;border-color:rgba(41,57,84,.18);box-shadow:0 25px 80px rgba(25,39,67,.12)}
+.comparison[data-theme="light"] .after-pane{background:radial-gradient(ellipse at 75% 48%,rgba(133,157,224,.18),transparent 55%),linear-gradient(110deg,#f1f5fc,#e8eef8 75%,#e3eaf5)}
+.comparison[data-theme="light"] .before-pane{background:radial-gradient(ellipse at 23% 48%,rgba(153,164,187,.13),transparent 55%),linear-gradient(110deg,#fbfcff,#f0f3f8 78%)}
+.comparison[data-theme="light"] .state-heading{color:#27364e}
+.comparison[data-theme="light"] .state-number{color:#8591a5}
+.comparison[data-theme="light"] .editor-window{border-color:rgba(45,62,91,.17);background:rgba(255,255,255,.78);box-shadow:0 15px 40px rgba(37,54,83,.10)}
+.comparison[data-theme="light"] .editor-bar{border-bottom-color:rgba(45,62,91,.13);color:#53627a}
+.comparison[data-theme="light"] .editor-window pre{color:#24324a}
+.comparison[data-theme="light"] .line-number{color:#929db0}
+.comparison[data-theme="light"] .syntax-keyword{color:#8055c5}
+.comparison[data-theme="light"] .syntax-type{color:#2369a8}
+.comparison[data-theme="light"] .syntax-function{color:#24794d}
+.comparison[data-theme="light"] .syntax-comment{color:#7e899b}
+.comparison[data-theme="light"] .syntax-error{color:#c44750}
+.comparison[data-theme="light"] .editor-footer{border-top-color:rgba(45,62,91,.13);color:#62718a}
+.comparison[data-theme="light"] .editor-state{color:#6b7890}
+.comparison[data-theme="light"] .pane-note{color:#5f6d83}
+.comparison[data-theme="light"] .compare-divider{background:rgba(52,68,96,.65);box-shadow:0 0 15px rgba(64,85,130,.18)}
+.comparison[data-theme="light"] .compare-handle{background:rgba(255,255,255,.97);border-color:rgba(47,64,94,.28);color:#27364e;box-shadow:0 6px 22px rgba(30,47,78,.18)}
+
 .pane-content{width:min(43%,470px);min-width:250px}
 .before-content{margin-right:auto}.after-content{margin-left:auto}
 .state-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;color:#d8deec;font:10px 'DM Mono',monospace;letter-spacing:.16em}
