@@ -134,11 +134,18 @@ function bootSite(config = {}) {
   };
   const windowListeners = Object.create(null);
   const timeouts = [];
+  class FakeIntersectionObserver {
+    constructor(callback) { this.callback = callback; }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
   const window = {
     PAOA_CONFIG:config,
     innerWidth:390,
     innerHeight:800,
     scrollY:0,
+    IntersectionObserver:FakeIntersectionObserver,
     matchMedia(query){return {matches:query.includes('prefers-reduced-motion')?false:false,addEventListener(){},addListener(){}};},
     clearTimeout(){},
     setTimeout(callback){timeouts.push(callback);return timeouts.length;},
@@ -148,7 +155,7 @@ function bootSite(config = {}) {
     IntersectionObserver:undefined
   };
   vm.runInNewContext(read('script.js'),{
-    window,document,URL,Promise,IntersectionObserver:undefined,
+    window,document,URL,Promise,IntersectionObserver:window.IntersectionObserver,
     requestAnimationFrame:callback=>callback(16),
     cancelAnimationFrame(){}
   },{filename:'script.js'});
