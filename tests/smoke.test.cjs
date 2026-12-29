@@ -33,7 +33,7 @@ test('the brand palette has exactly two support colors and one lime accent', () 
 
 test('all icons use one accessible inline SVG system', () => {
   const html = read('index.html');
-  const icons = [...html.matchAll(/<svg\\b([^>]*)>/g)];
+  const icons = [...html.matchAll(/<svg\b([^>]*)>/g)];
   assert.ok(icons.length >= 15, 'expected a complete icon set');
   for (const [, attributes] of icons) {
     assert.match(attributes, /viewBox="0 0 24 24"/);

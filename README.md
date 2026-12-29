@@ -6,11 +6,13 @@ A responsive, animated community landing page built with static HTML, CSS, and v
 
 The visual identity uses exactly three brand colors:
 
-- Support A: Sage Mist \`#F0F4F1\`
-- Support B: Deep Pine \`#1A382B\`
-- Accent: Coral \`#FF7A59\`
+- Support A: Soft Peach \`#FFF0E6\`
+- Support B: Ultramarine \`#1826A8\`
+- Accent: Electric Lime \`#D8FF3E\`
 
-A consistent inline SVG icon set uses a shared 24 px outline grid, rounded strokes, and accessible decorative-icon handling.\n\nThe page background and foreground transition between Soft Peach and Ultramarine as themed sections pass through the center of the viewport. Electric Lime is reserved for high-attention moments and primary actions.
+A consistent inline SVG icon set uses a shared 24 px outline grid, rounded strokes, and accessible decorative-icon handling.
+
+The page background and foreground transition between Soft Peach and Ultramarine as themed sections pass through the center of the viewport. Electric Lime is reserved for high-attention moments and primary actions.
 
 ## Motion and loading
 
