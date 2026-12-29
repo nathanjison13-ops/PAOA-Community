@@ -3,149 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080a10">
-  <meta name="description" content="PAOA Community is a place for developers to share projects, learn, collaborate, and build together.">
+  <meta name="theme-color" content="#07090e">
+  <meta name="description" content="PAOA developer community.">
   <title>PAOA Community</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="photo-background" aria-hidden="true"></div>
-  <div class="photo-overlay" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-glow-left" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-glow-right" aria-hidden="true"></div>
+  <canvas id="codeBackdrop" aria-hidden="true"></canvas>
+  <div class="backdrop-shade" aria-hidden="true"></div>
+  <div class="backdrop-vignette" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="PAOA Community home">
-      <span class="brand-mark">P<span>.</span></span>
-      <span class="brand-name">PAOA <small>DEVELOPER COMMUNITY</small></span>
-    </a>
-    <a class="coffee-button" id="coffeeLink" href="#" target="_blank" rel="noopener noreferrer">
+    <a class="brand" href="#top" aria-label="PAOA home">PAOA<span>.</span></a>
+    <a class="coffee-link" id="coffeeLink" href="#" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 4v2M11 3v3M15 4v2"/></svg>
-      <span>Buy Me a Coffee</span><span class="external-arrow">↗</span>
+      <span>Buy Me a Coffee</span><span aria-hidden="true">↗</span>
     </a>
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-panel">
-        <p class="eyebrow"><span class="eyebrow-line"></span> PAOA COMMUNITY <span class="eyebrow-divider">/</span> FOR DEVELOPERS</p>
-        <h1 id="hero-title">For people<br>who <span>love to build.</span></h1>
-        <p class="hero-copy">Share what you're making. Get unstuck. Learn alongside developers who enjoy building things as much as you do.</p>
-        <a class="discord-button" id="discordLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Join PAOA Community on Discord">
+    <section class="hero" aria-label="PAOA developer community">
+      <div class="hero-center">
+        <div class="live-label"><span></span> DEVELOPER COMMUNITY <i></i> ONLINE</div>
+        <div class="typed-code" aria-label="JavaScript typing animation"><span class="code-muted">const</span> <span class="code-name">community</span> = <span id="heroTyping">buildTogether()</span><b class="cursor"></b></div>
+        <a class="discord-button" id="discordLink" href="#" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 6.5a16 16 0 0 0-4-1.3l-.5 1a14 14 0 0 0-6 0l-.5-1a16 16 0 0 0-4 1.3C2 10.2 1.3 13.8 1.7 17.4a16 16 0 0 0 5 2.5l1.1-1.7-1.7-.8.4-.3a11 11 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16 16 0 0 0 5-2.5c.5-4.2-.7-7.7-2.8-10.9ZM8.8 14.8c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Zm6.4 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Z"/></svg>
           <span>Discord</span><span class="button-arrow" aria-hidden="true">↗</span>
         </a>
-        <div class="hero-divider"></div>
-        <div class="hero-footer"><span>BUILD</span><i></i><span>SHARE</span><i></i><span>IMPROVE</span></div>
+        <div class="hero-scroll"><span></span> SCROLL</div>
       </div>
-      <div class="scroll-cue"><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span></div>
     </section>
 
-    <section class="studio-section reveal-section" id="studio" aria-labelledby="studio-title">
-      <div class="section-heading">
-        <p class="eyebrow"><span class="eyebrow-line"></span> INSIDE THE WORKFLOW</p>
-        <h2 id="studio-title">Ideas become<br><span>something real.</span></h2>
-        <p>Every great build starts somewhere. Here's a little look at the process.</p>
-      </div>
-      <div class="studio-window">
-        <div class="window-topbar">
-          <div class="window-dots"><i></i><i></i><i></i></div>
-          <span class="window-title">paoa-studio / welcome.js</span>
-          <span class="window-status"><i></i> LIVE SESSION</span>
+    <section class="change-section" id="change" aria-label="Before and after">
+      <div class="change-heading"><span>01 / THE DIFFERENCE</span><span>SCROLL TRANSITION</span></div>
+      <div class="change-stage">
+        <div class="change-state before-state">
+          <span class="state-index">BEFORE <b>01</b></span>
+          <pre><span class="line-muted">01</span> <span class="code-purple">function</span> solve() {
+<span class="line-muted">02</span>   <span class="code-purple">return</span> <span class="code-red">undefined</span>;
+<span class="line-muted">03</span> }
+<span class="line-muted">04</span> <span class="code-red">// still stuck...</span></pre>
+          <p>One blocker. Working through it alone.</p>
         </div>
-        <div class="editor">
-          <aside class="editor-rail"><span>⌂</span><span>⌕</span><span class="rail-active">⌘</span><span>⚙</span></aside>
-          <div class="editor-content">
-            <div class="editor-tabs"><span class="tab-active">welcome.js</span><span>README.md</span></div>
-            <div class="code-area">
-              <div class="code-line"><span class="line-number">1</span><code><span class="syntax-purple">const</span> community = <span class="syntax-yellow">{</span></code></div>
-              <div class="code-line"><span class="line-number">2</span><code>&nbsp;&nbsp;name: <span class="syntax-green">'PAOA'</span>,</code></div>
-              <div class="code-line"><span class="line-number">3</span><code>&nbsp;&nbsp;people: <span class="syntax-green">'developers'</span>,</code></div>
-              <div class="code-line"><span class="line-number">4</span><code>&nbsp;&nbsp;purpose: <span class="syntax-green">'build together'</span>,</code></div>
-              <div class="code-line"><span class="line-number">5</span><code>&nbsp;&nbsp;ideas: <span class="syntax-yellow">[</span><span class="syntax-green">'learn'</span>, <span class="syntax-green">'create'</span>, <span class="syntax-green">'share'</span><span class="syntax-yellow">]</span></code></div>
-              <div class="code-line"><span class="line-number">6</span><code><span class="syntax-yellow">}</span>;</code></div>
-              <div class="code-line code-typing"><span class="line-number">7</span><code><span class="syntax-purple">await</span> <span id="typingText"></span><span class="typing-caret" aria-hidden="true"></span></code></div>
-            </div>
-            <div class="editor-bottom"><span>Ln 7, Col 1</span><span>JavaScript&nbsp;&nbsp; UTF-8</span><span>● Ready</span></div>
-          </div>
+        <div class="change-bridge" aria-hidden="true"><span>→</span><i></i></div>
+        <div class="change-state after-state">
+          <span class="state-index">AFTER <b>02</b></span>
+          <pre><span class="line-muted">01</span> <span class="code-purple">function</span> solve() {
+<span class="line-muted">02</span>   <span class="code-purple">return</span> <span class="code-green">solution</span>;
+<span class="line-muted">03</span> }
+<span class="line-muted">04</span> <span class="code-green">// fixed, tested, shipped.</span></pre>
+          <p>Fresh eyes. Better ideas. Progress shared.</p>
         </div>
-        <div class="terminal-output"><span class="terminal-prompt">➜</span> <span id="terminalText">Building something meaningful...</span><span class="terminal-caret"></span></div>
       </div>
-      <p class="studio-caption"><span class="caption-dot"></span> THE PROCESS IS THE PROGRESS.</p>
+      <div class="change-footer"><span>BEFORE</span><div class="change-progress"><i id="changeProgress"></i></div><span>AFTER</span></div>
     </section>
 
-    <section class="transformation-section reveal-section" id="transformation" aria-labelledby="transformation-title">
-      <div class="section-heading">
-        <p class="eyebrow"><span class="eyebrow-line"></span> THE DIFFERENCE IS COMMUNITY</p>
-        <h2 id="transformation-title">From stuck<br>to <span>shipping.</span></h2>
-        <p>Scroll through the shift: a solo roadblock becomes a shared breakthrough.</p>
-      </div>
-      <div class="before-after">
-        <article class="state-card before-card">
-          <div class="state-label"><span class="state-number">01</span><span>BEFORE</span><span class="state-indicator muted-indicator">● SOLO MODE</span></div>
-          <div class="state-visual lonely-visual">
-            <div class="mini-editor">
-              <div class="mini-editor-bar"><i></i><i></i><i></i><span>project / app.js</span></div>
-              <div class="mini-code"><span>01</span> <b>function</b> launch() {<br><span>02</span> &nbsp;&nbsp;return <em>undefined</em>;<br><span>03</span> }<br><span>04</span> <strong>✕</strong> Error: why?</div>
-            </div>
-            <div class="thought-bubble">Still stuck...</div>
-          </div>
-          <h3>One problem.<br>No clear next step.</h3>
-          <p>Debugging alone can turn a small blocker into a long night.</p>
-        </article>
-        <div class="transition-mark" aria-hidden="true"><span>→</span></div>
-        <article class="state-card after-card">
-          <div class="state-label"><span class="state-number">02</span><span>AFTER</span><span class="state-indicator live-indicator">● BUILDING TOGETHER</span></div>
-          <div class="state-visual shared-visual">
-            <div class="chat-stack">
-              <div class="chat-message"><span class="chat-avatar avatar-one">A</span><div><b>Alex</b><small>Try checking the return value.</small></div></div>
-              <div class="chat-message reply-message"><span class="chat-avatar avatar-two">J</span><div><b>Jordan</b><small>Found it. Fixed and tested!</small></div></div>
-              <div class="success-line"><span>✓</span> Tests passing · Build complete</div>
-            </div>
-            <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
-          </div>
-          <h3>A shared problem.<br>A better solution.</h3>
-          <p>Get feedback, learn the why, and keep moving forward together.</p>
-        </article>
-      </div>
-      <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
-      <p class="transformation-note">BETTER TOGETHER. BUILT BY YOU.</p>
-    </section>
-
-    <section class="ascii-section reveal-section" id="ascii" aria-labelledby="ascii-title">
-      <p class="eyebrow"><span class="eyebrow-line"></span> END OF TRANSMISSION</p>
-      <h2 id="ascii-title">Keep building<span>.</span></h2>
-      <p class="ascii-subtitle">The next line is yours to write.</p>
-      <div class="ascii-terminal">
-        <div class="ascii-topbar"><span><i></i><i></i><i></i></span><b>paoa_terminal — 01</b><span class="terminal-live">ANIMATING</span></div>
-        <pre id="asciiArt" aria-label="Animated ASCII art of a computer terminal">       .----------------------.
-       |  PAOA COMMUNITY       |
-       |  BUILD  /  SHARE      |
-       |  IMPROVE              |
-       '-----------.----------'
-                   |
-              ____/ \____
-             |  _     _  |
-             | | |___| | |
-             | |_______| |
-             |___________|</pre>
-        <div class="ascii-terminal-footer"><span>PROCESS: <b>RUNNING</b></span><span>COMMUNITY: <b>ONLINE IN SPIRIT</b></span><span class="ascii-cursor">█</span></div>
-      </div>
-      <a class="discord-button final-discord" id="finalDiscordLink" href="#" target="_blank" rel="noopener noreferrer">
+    <section class="ascii-section" id="ascii" aria-label="Animated ASCII ending">
+      <div class="ascii-meta"><span>02 / END OF TRANSMISSION</span><span>PAOA TERMINAL</span></div>
+      <pre id="asciiArt" aria-label="Animated ASCII computer">       .------------------------.
+       |       PAOA ONLINE       |
+       |     CODE / CREATE       |
+       |      SHARE / BUILD      |
+       '------------.-----------'
+                    |
+                ___/ \___
+               |  _   _  |
+               | | | | | |
+               | |_____| |
+               |_________|
+                   /___\</pre>
+      <div class="ascii-signoff"><span class="terminal-pulse"></span> SESSION ACTIVE <span class="signoff-divider">/</span> <span>SEE YOU IN THE CODE</span></div>
+      <a class="discord-button ending-button" id="finalDiscordLink" href="#" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 6.5a16 16 0 0 0-4-1.3l-.5 1a14 14 0 0 0-6 0l-.5-1a16 16 0 0 0-4 1.3C2 10.2 1.3 13.8 1.7 17.4a16 16 0 0 0 5 2.5l1.1-1.7-1.7-.8.4-.3a11 11 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16 16 0 0 0 5-2.5c.5-4.2-.7-7.7-2.8-10.9ZM8.8 14.8c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Zm6.4 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Z"/></svg>
-        <span>Join the community</span><span class="button-arrow">↗</span>
+        <span>Discord</span><span class="button-arrow">↗</span>
       </a>
     </section>
   </main>
 
-  <footer>
-    <span class="footer-brand">PAOA<span>.</span></span>
-    <span class="footer-note">BUILT FOR PEOPLE WHO BUILD.</span>
-    <a class="photo-credit" href="https://unsplash.com/photos/programmer-coding-at-a-desk-with-several-monitors-bWVBCDtTRJI" target="_blank" rel="noopener noreferrer">Photo by Jakub Żerdzicki / Unsplash</a>
-  </footer>
+  <footer><span>PAOA<span class="footer-dot">.</span></span><span>OPEN SOURCE MINDED. BUILDER FOCUSED.</span></footer>
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
   <script src="config.js"></script>
   <script src="script.js"></script>
