@@ -1100,3 +1100,48 @@ button:focus-visible,a:focus-visible{outline:2px dashed var(--terminal-bright);o
   .terminal-cursor{animation:none}
   .button,.feature-card,.value-card,.participation-item{transition:none}
 }
+
+
+/* Replace remaining pictograms and orbital decoration with ASCII marks. */
+.icon{display:none!important}
+.feature-icon::after{
+  content:"[< >]";
+  color:var(--terminal-bright);
+  font:600 10px/1 var(--mono);
+  letter-spacing:-.08em;
+}
+.feature-card:nth-child(2) .feature-icon::after{content:"[ML]"}
+.feature-card:nth-child(3) .feature-icon::after{content:"[M]"}
+.item-icon-one::after{content:"[?]";color:var(--terminal-bright);font:600 11px/1 var(--mono)}
+.item-icon-two::after{content:"[+]";color:var(--terminal-bright);font:600 11px/1 var(--mono)}
+.item-icon-three::after{content:"[!]";color:var(--terminal-bright);font:600 11px/1 var(--mono)}
+.item-arrow::after{content:"->";color:var(--terminal-bright);font:600 12px/1 var(--mono)}
+.value-card:nth-child(1) .value-mark::after{content:"[?]"}
+.value-card:nth-child(2) .value-mark::after{content:"[+]"}
+.value-card:nth-child(3) .value-mark::after{content:"[<>]"}
+.value-mark::after{color:var(--terminal-bright);font:600 10px/1 var(--mono)}
+.ticker-track b::before{content:"+";color:var(--terminal-bright);font:600 16px/1 var(--mono)}
+.connect-ring,.connect-star{display:none!important}
+.connect-art{
+  min-height:260px;
+  display:grid;
+  place-items:center;
+  border:1px dashed var(--terminal-line);
+  background:rgba(16,13,9,.78);
+}
+.connect-orb{
+  width:180px;
+  height:130px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border:1px solid var(--terminal-amber);
+  border-radius:0;
+  background:#151009;
+  color:var(--terminal-bright);
+  font:600 11px/1 var(--mono);
+  box-shadow:4px 4px 0 rgba(193,138,69,.15);
+}
+.connect-orb b{color:var(--terminal-bright);font:700 20px/1 var(--mono)}
