@@ -13,9 +13,11 @@ test('homepage has unique IDs and all redesign sections', () => {
   const html = read('index.html');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
-  for (const id of ['skeletonScreen', 'scrollProgress', 'siteHeader', 'heroTitle', 'heroArt', 'why', 'participate', 'values', 'connect', 'discordHeader', 'discordMobile', 'discordFinal', 'coffeeLink', 'notice']) {
+  for (const id of ['skeletonScreen', 'scrollProgress', 'siteHeader', 'heroTitle', 'heroArt', 'features', 'why', 'participate', 'values', 'feedback', 'faq', 'about', 'discordHeader', 'discordMobile', 'coffeeLink', 'notice']) {
     assert.ok(ids.includes(id), 'missing required element #' + id);
   }
+  assert.ok(ids.indexOf('about') > ids.indexOf('faq'), 'About Us must follow the FAQ at the bottom');
+  assert.ok(!ids.includes('connect') && !ids.includes('discordFinal'), 'there must be no separate Discord section');
   assert.match(html, /data-theme="peach"/);
   assert.match(html, /data-theme="blue"/);
   assert.match(html, /class="skeleton-screen"/);
@@ -123,14 +125,13 @@ function bootSite(config = {}) {
   const mobileNav = fakeElement({hidden:true});
   const discordHeader = fakeElement({href:'#'});
   const discordMobile = fakeElement({href:'#'});
-  const discordFinal = fakeElement({href:'#'});
   const coffeeLink = fakeElement({href:'#',hidden:true});
   const notice = fakeElement();
   const skeleton = fakeElement();
   const progress = fakeElement();
   const header = fakeElement();
   const heroArt = fakeElement();
-  const elements = {menuToggle,mobileNav,discordHeader,discordMobile,discordFinal,coffeeLink,notice,skeletonScreen:skeleton,scrollProgress:progress,siteHeader:header,heroArt};
+  const elements = {menuToggle,mobileNav,discordHeader,discordMobile,coffeeLink,notice,skeletonScreen:skeleton,scrollProgress:progress,siteHeader:header,heroArt};
   const inviteLinks = [discordHeader,discordMobile,discordFinal];
   const documentListeners = Object.create(null);
   const document = {
@@ -179,7 +180,7 @@ function bootSite(config = {}) {
 
 test('unconfigured invite links are disabled and never navigate to the same page', () => {
   const {elements} = bootSite();
-  for (const id of ['discordHeader','discordMobile','discordFinal']) {
+  for (const id of ['discordHeader','discordMobile']) {
     assert.equal(elements[id].href,undefined);
     assert.equal(elements[id].attributes['aria-disabled'],'true');
     assert.equal(elements[id].attributes.role,'button');
