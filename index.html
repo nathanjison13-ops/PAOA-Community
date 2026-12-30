@@ -4,16 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0A0B09">
-  <meta name="description" content="PAOA is a free, MIT-licensed Acode plugin with spelling assistance, lightweight diagnostics, editor controls, customizable themes and portable settings.">
-  <meta property="og:title" content="PAOA — A sharper workflow for Acode">
-  <meta property="og:description" content="Editor-focused tools for people who code on mobile.">
+  <meta name="description" content="PAOA adds spelling assistance, lightweight file checks, editor controls and custom themes to Acode on Android. Free and MIT licensed.">
+  <meta property="og:title" content="PAOA — Practical tools for Acode on Android">
+  <meta property="og:description" content="Spelling checks, lightweight file diagnostics, editor controls and custom themes for Acode.">
   <meta property="og:type" content="website">
-  <title>PAOA — A sharper workflow for Acode</title>
+  <title>PAOA — Practical tools for Acode on Android</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=frontier-20261230-2">
-  <script src="config.js?v=frontier-20261230-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=field-notes-20261230-3">
   <script src="script.js?v=frontier-20261230-2" defer></script>
 </head>
 <body>
@@ -27,89 +26,74 @@
         <span class="brand-name">PAOA<span class="brand-period">.</span><small>PROGRAM ALL IN ONE ADVANCED</small></span>
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#features">01 <span>Features</span></a>
-        <a href="#system">02 <span>Exploded view</span></a>
+        <a href="#system">01 <span>PAOA overview</span></a>
+        <a href="#features">02 <span>Features</span></a>
         <a href="#preview">03 <span>Preview</span></a>
         <a href="#workflow">04 <span>Workflow</span></a>
       </nav>
       <div class="header-actions">
-        <a class="button button-quiet button-small" href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button button-primary button-small invite-trigger" id="discordHeader" aria-label="Join the PAOA Discord community" role="button" tabindex="0" aria-disabled="true">Join Discord <span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet button-small" href="https://docs.acode.app/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">Acode docs <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary button-small" href="#workflow">Installation info <span aria-hidden="true">↓</span></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span>
         </button>
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <a href="#system">PAOA overview</a>
       <a href="#features">Features</a>
-      <a href="#system">Exploded view</a>
       <a href="#preview">Product preview</a>
       <a href="#workflow">Workflow</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
-      <a class="mobile-discord invite-trigger" id="discordMobile" role="button" tabindex="0" aria-disabled="true">Join Discord ↗</a>
+      <a href="#workflow">Installation info</a>
+      <a href="https://docs.acode.app/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">Acode plugin docs ↗</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero page-shell" id="top" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-led" aria-hidden="true"></span> FREE ACODE PLUGIN <span class="eyebrow-divider">/</span> VERSION 0.3.12</p>
-        <h1 id="heroTitle">A sharper workflow.<br><em>Inside Acode.</em></h1>
-        <p class="hero-description">PAOA brings spelling assistance, lightweight diagnostics, editor controls and flexible themes into the Acode editor you already use.</p>
+        <p class="eyebrow"><span class="status-led" aria-hidden="true"></span> PAOA FOR ACODE <span class="eyebrow-divider">/</span> ANDROID</p>
+        <h1 id="heroTitle">Stay in Acode.<br><em>Catch the small stuff.</em></h1>
+        <p class="hero-description">PAOA adds spelling checks, lightweight file diagnostics, editor controls and custom themes to the Acode editor you already use. No new IDE to learn.</p>
         <div class="hero-actions">
-          <a class="button button-primary button-large" href="#features">Explore the toolkit <span aria-hidden="true">↓</span></a>
-          <a class="button button-outline button-large invite-trigger" id="discordHero" role="button" tabindex="0" aria-disabled="true">Join the community <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary button-large" href="#features">See what it adds <span aria-hidden="true">↓</span></a>
+          <a class="button button-outline button-large" href="#workflow">Installation info <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-meta" aria-label="Project details">
-          <span>MIT LICENSE</span><i aria-hidden="true"></i><span>ACODE-NATIVE</span><i aria-hidden="true"></i><span>ANDROID-FIRST</span>
+          <span>FREE TO USE</span><i aria-hidden="true"></i><span>MIT LICENSE</span><i aria-hidden="true"></i><span>LOCAL SPELLING</span>
         </div>
       </div>
 
-      <div class="hero-visual reveal" id="heroArt" aria-label="Illustrative preview of PAOA inside a code editor">
-        <div class="editor-window">
-          <div class="editor-topbar">
-            <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="editor-title">PAOA / WORKSPACE</span>
-            <span class="editor-version">0.3.12</span>
-          </div>
-          <div class="editor-tabs">
-            <span class="editor-tab active"><b class="file-glyph">C</b> main.cpp <i class="tab-state" aria-label="Warning"></i></span>
-            <span class="editor-tab"><b class="file-glyph js-glyph">JS</b> app.js</span>
-            <span class="editor-tab muted-tab">README.md</span>
-          </div>
-          <div class="editor-body">
-            <div class="code-pane" aria-label="Illustrative code sample">
-              <div class="code-line"><span class="line-no">01</span><code><span class="syntax-comment">// keep the workflow focused</span></code></div>
-              <div class="code-line"><span class="line-no">02</span><code><span class="syntax-key">#include</span> <span class="syntax-string">&lt;iostream&gt;</span></code></div>
-              <div class="code-line"><span class="line-no">03</span><code><span class="syntax-key">int</span> <span class="syntax-function">main</span>() {</code></div>
-              <div class="code-line"><span class="line-no">04</span><code>&nbsp;&nbsp;<span class="syntax-key">const</span> <span class="syntax-type">bool</span> ready = <span class="syntax-number">true</span>;</code></div>
-              <div class="code-line code-line-marked"><span class="line-no">05</span><code>&nbsp;&nbsp;<span class="syntax-function">launch</span>(ready);</code><span class="line-warning">!</span></div>
-              <div class="code-line"><span class="line-no">06</span><code>&nbsp;&nbsp;<span class="syntax-key">return</span> <span class="syntax-number">0</span>;</code></div>
-              <div class="code-line"><span class="line-no">07</span><code>}</code></div>
-              <div class="code-caret" aria-hidden="true"></div>
+      <div class="hero-visual reveal" id="heroArt" aria-label="Illustrative overview of PAOA capabilities, not a live editor screenshot">
+        <div class="product-board">
+          <div class="product-board-header"><span class="product-board-path"><i aria-hidden="true"></i> ACODE / PLUGINS</span><span class="product-board-version">PAOA 0.3.12</span></div>
+          <div class="product-board-main">
+            <aside class="product-board-rail" aria-hidden="true"><b>&gt;_</b><span>PAOA</span><small>TOOLS</small><i></i><i></i><i></i></aside>
+            <div class="product-board-content">
+              <div class="product-board-title"><div><span class="micro-label">PLUGIN TOOLKIT</span><h3>Tools around your editor.</h3></div><span class="product-board-index">01—06</span></div>
+              <div class="product-board-list">
+                <div class="product-board-row"><span>01</span><div><b>Spelling assistance</b><small>Comments, documentation and strings</small></div><i>LOCAL</i></div>
+                <div class="product-board-row"><span>02</span><div><b>Lightweight file checks</b><small>Selected brackets, quotes and whitespace</small></div><i>CHECKS</i></div>
+                <div class="product-board-row"><span>03</span><div><b>Editor controls</b><small>Supported Acode preferences</small></div><i>ACODE</i></div>
+                <div class="product-board-row"><span>04</span><div><b>Custom appearance</b><small>Syntax colors and GIF backgrounds</small></div><i>THEMES</i></div>
+                <div class="product-board-row"><span>05</span><div><b>Settings backup</b><small>Export and restore PAOA preferences</small></div><i>JSON</i></div>
+                <div class="product-board-row"><span>06</span><div><b>Quick commands</b><small>Checks and configured editor tools</small></div><i>TOOLS</i></div>
+              </div>
+              <div class="product-board-note"><span class="status-led" aria-hidden="true"></span> Acode remains your editor. PAOA adds the extras.</div>
             </div>
-            <aside class="diagnostic-pane" aria-label="Illustrative local diagnostics">
-              <div class="pane-heading"><span>PAOA CHECKS</span><span class="pane-count">02</span></div>
-              <div class="diagnostic-row"><i class="diagnostic-dot warning"></i><div><b>Warning</b><small>Possible identifier issue</small></div></div>
-              <div class="diagnostic-row"><i class="diagnostic-dot clean"></i><div><b>Spelling</b><small>No flagged words</small></div></div>
-              <div class="diagnostic-rule"></div>
-              <div class="diagnostic-status"><span>LOCAL STATUS</span><b><i class="diagnostic-dot warning"></i> REVIEW</b></div>
-            </aside>
           </div>
-          <div class="editor-statusbar"><span><i class="diagnostic-dot warning"></i> 1 warning</span><span>UTF-8</span><span>C++</span><span>PAOA / LOCAL</span></div>
+          <div class="product-board-footer"><span>PAOA / CAPABILITY MAP</span><span>ILLUSTRATIVE OVERVIEW · NOT A SCREENSHOT</span></div>
         </div>
-        <div class="pixel-stamp" aria-hidden="true"><span>TOOLS FOR</span><b>BUILDERS</b><i>+ + +</i></div>
-        <span class="visual-caption">FIG. 01 <span>/ EDITOR PREVIEW, ILLUSTRATIVE</span></span>
       </div>
-      <div class="hero-bottomline"><span>EDITOR TOOLS, NOT ANOTHER IDE</span><span class="bottomline-right">SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span></div>
+            <div class="hero-bottomline"><span>EDITOR TOOLS, NOT ANOTHER IDE</span><span class="bottomline-right">SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span></div>
     </section>
 
-    <section class="proof-rail" aria-label="PAOA highlights">
+    <section class="proof-rail" aria-label="PAOA product facts">
       <div class="page-shell proof-grid">
-        <div><span class="proof-index">01</span><b>Built for Acode</b><small>Works inside your editor</small></div>
-        <div><span class="proof-index">02</span><b>Multi-language</b><small>Editor assistance across files</small></div>
-        <div><span class="proof-index">03</span><b>Local dictionary</b><small>English word list included</small></div>
+        <div><span class="proof-index">01</span><b>Acode plugin</b><small>Works inside your existing editor</small></div>
+        <div><span class="proof-index">02</span><b>Local spelling</b><small>Bundled English dictionary</small></div>
+        <div><span class="proof-index">03</span><b>Lightweight checks</b><small>Not a compiler or debugger</small></div>
         <div><span class="proof-index">04</span><b>MIT licensed</b><small>Free to use and inspect</small></div>
       </div>
     </section>
@@ -118,10 +102,10 @@
       <div class="exploded-ambient" aria-hidden="true"></div>
       <div class="page-shell">
         <div class="exploded-heading reveal">
-          <p class="section-kicker">02 / PAOA, UNPACKED</p>
+          <p class="section-kicker">01 / THE PAOA OVERVIEW</p>
           <div class="exploded-heading-copy">
-            <h2 id="explodedTitle">One focused plugin.<br><em>Six useful layers.</em></h2>
-            <p>See how PAOA adds practical tools around the Acode editor: local checks, code-aware spelling, editor preferences, custom appearance and portable settings.</p>
+            <h2 id="explodedTitle">Acode stays yours.<br><em>PAOA adds the extras.</em></h2>
+            <p>Spelling, selected file checks, editor preferences, themes and backups. Use the tools that help, and keep the Acode setup you already know.</p>
           </div>
         </div>
         <div class="exploded-layout">
@@ -162,7 +146,7 @@
             <div class="exploded-stage-foot"><span>PAOA / LAYERED WORKFLOW</span><span>ACODE REMAINS THE BASE</span></div>
           </div>
           <div class="exploded-details">
-            <p class="exploded-details-label">SELECT A LAYER TO INSPECT</p>
+            <p class="exploded-details-label">THE SIX PARTS OF PAOA</p>
             <div class="exploded-feature-list" role="group" aria-label="PAOA product layers">
               <button class="exploded-feature is-active" type="button" data-layer-target="editor" aria-pressed="true"><span class="exploded-number">01</span><span class="exploded-feature-copy"><b>Editor-first foundation</b><small>PAOA extends Acode. It does not replace it.</small></span><span class="exploded-feature-arrow" aria-hidden="true">↗</span></button>
               <button class="exploded-feature" type="button" data-layer-target="spelling" aria-pressed="false"><span class="exploded-number">02</span><span class="exploded-feature-copy"><b>Spelling in the right places</b><small>Local English dictionary plus personal words.</small></span><span class="exploded-feature-arrow" aria-hidden="true">↗</span></button>
@@ -171,13 +155,13 @@
               <button class="exploded-feature" type="button" data-layer-target="themes" aria-pressed="false"><span class="exploded-number">05</span><span class="exploded-feature-copy"><b>Your editor, your look</b><small>Syntax colors, custom themes and GIF backgrounds.</small></span><span class="exploded-feature-arrow" aria-hidden="true">↗</span></button>
               <button class="exploded-feature" type="button" data-layer-target="utility" aria-pressed="false"><span class="exploded-number">06</span><span class="exploded-feature-copy"><b>Portable workflow tools</b><small>Settings backup, restore and command actions.</small></span><span class="exploded-feature-arrow" aria-hidden="true">↗</span></button>
             </div>
-            <p class="exploded-honesty"><span class="status-led" aria-hidden="true"></span> PAOA's built-in checks are lightweight. Full language analysis still comes from compatible Acode tools.</p>
+            <p class="exploded-honesty"><span class="status-led" aria-hidden="true"></span> These checks are not a compiler. Use compatible Acode language tools for deeper analysis.</p>
           </div>
         </div>
         <aside class="campaign-banner reveal" aria-label="PAOA promotional message">
           <div class="campaign-mark" aria-hidden="true">&gt;_</div>
-          <div class="campaign-copy"><span>KEEP YOUR EDITOR. ADD THE DETAILS.</span><h3>More focus for the work<br><em>you came here to do.</em></h3><p>Explore the toolkit, see how it fits your setup, and decide which parts belong in your workflow.</p></div>
-          <div class="campaign-actions"><a class="button button-primary" href="#features">Explore PAOA <span aria-hidden="true">↗</span></a><a class="campaign-secondary" href="#workflow">See how it works</a></div>
+          <div class="campaign-copy"><span>BUILT TO COMPLEMENT ACODE.</span><h3>No pretend compiler.<br><em>Just useful editor tools.</em></h3><p>PAOA handles selected local checks and editor preferences. For full language analysis, keep using the Acode tools you trust.</p></div>
+          <div class="campaign-actions"><a class="button button-primary" href="#features">Explore the features <span aria-hidden="true">↓</span></a><a class="campaign-secondary" href="#faq">What PAOA does not do</a></div>
         </aside>
       </div>
     </section>
@@ -186,46 +170,46 @@
       <div class="page-shell">
         <div class="section-head split-head reveal">
           <div>
-            <p class="section-kicker">01 / THE TOOLKIT</p>
-            <h2 id="featuresTitle">Small details.<br><em>Better flow.</em></h2>
+            <p class="section-kicker">02 / FEATURES</p>
+            <h2 id="featuresTitle">What PAOA<br><em>actually adds.</em></h2>
           </div>
-          <p class="section-lede">The useful parts of a coding workflow, gathered into one Acode plugin. No extra dashboard. No pretend compiler. Just practical editor enhancements.</p>
+          <p class="section-lede">Six practical additions for Acode: spelling help, local file checks, editor preferences, custom appearance, backups and quick commands.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card reveal">
             <span class="feature-number">01</span><span class="feature-symbol symbol-spell" aria-hidden="true">Aa</span>
-            <h3>Code-aware spelling</h3>
-            <p>Check natural-language words in comments, documentation and string literals. Start with a bundled English dictionary and add your own project terms.</p>
-            <span class="feature-foot">LOCAL DICTIONARY + PERSONAL WORDS</span>
+            <h3>Spelling assistance</h3>
+            <p>Check natural-language words in comments, documentation and strings. Add project-specific names to your personal word list.</p>
+            <span class="feature-foot">BUNDLED ENGLISH DICTIONARY</span>
           </article>
           <article class="feature-card reveal">
             <span class="feature-number">02</span><span class="feature-symbol symbol-check" aria-hidden="true">[!]</span>
-            <h3>Lightweight diagnostics</h3>
-            <p>Catch selected bracket and quote issues, comment markers, trailing whitespace and optional C/C++ identifier warnings. Each supported file keeps its own status.</p>
-            <span class="feature-foot">6 × 6 PX TAB STATUS INDICATOR</span>
+            <h3>Local file checks</h3>
+            <p>Flag selected bracket and quote problems, TODO markers and trailing whitespace. These checks are useful signals, not a full parser.</p>
+            <span class="feature-foot">FILE-LEVEL STATUS INDICATOR</span>
           </article>
           <article class="feature-card reveal">
             <span class="feature-number">03</span><span class="feature-symbol symbol-editor" aria-hidden="true">&lt;/&gt;</span>
-            <h3>Editor controls</h3>
-            <p>Adjust real Acode settings for autosave, format on save, indentation, tab size, word wrap, line numbers, completion and more.</p>
-            <span class="feature-foot">NATIVE ACODE SETTINGS</span>
+            <h3>Acode editor controls</h3>
+            <p>Adjust supported Acode preferences such as autosave, indentation, tab size, word wrap, line numbers and completion.</p>
+            <span class="feature-foot">SUPPORTED ACODE PREFERENCES</span>
           </article>
           <article class="feature-card reveal">
             <span class="feature-number">04</span><span class="feature-symbol symbol-theme" aria-hidden="true">▦</span>
-            <h3>Themes with character</h3>
-            <p>Use PAOA Midnight, customize syntax colors, or set an animated GIF as your editor background with an adjustable overlay.</p>
+            <h3>Themes and GIF backgrounds</h3>
+            <p>Choose PAOA Midnight, adjust syntax colors or use your own GIF as the editor background. The selected file stays on that device.</p>
             <span class="feature-foot">CUSTOM COLORS + DEVICE-LOCAL GIF</span>
           </article>
           <article class="feature-card reveal">
             <span class="feature-number">05</span><span class="feature-symbol symbol-backup" aria-hidden="true">⇧</span>
-            <h3>Portable preferences</h3>
-            <p>Export and import PAOA settings, manage your personal spelling words, or restore defaults. Device-specific GIF paths stay on that device.</p>
-            <span class="feature-foot">JSON BACKUP / RESTORE</span>
+            <h3>Settings backup</h3>
+            <p>Export or restore PAOA preferences as JSON. GIF file paths are device-specific, so they do not transfer with the backup.</p>
+            <span class="feature-foot">JSON EXPORT / IMPORT</span>
           </article>
           <article class="feature-card reveal">
             <span class="feature-number">06</span><span class="feature-symbol symbol-command" aria-hidden="true">⌘</span>
-            <h3>Command-palette actions</h3>
-            <p>Check the current file, recheck open files, inspect registered language tools, add words, and invoke Acode's configured formatter or runner.</p>
+            <h3>Quick commands</h3>
+            <p>Run PAOA checks, update file status, manage personal words and call the formatter or runner you configured in Acode.</p>
             <span class="feature-foot">USES YOUR ACODE INTEGRATIONS</span>
           </article>
         </div>
@@ -235,9 +219,9 @@
     <section class="section preview-section" id="preview" aria-labelledby="previewTitle">
       <div class="page-shell preview-layout">
         <div class="preview-copy reveal">
-          <p class="section-kicker">03 / SEE THE DETAILS</p>
-          <h2 id="previewTitle">Made for the<br><em>editing moment.</em></h2>
-          <p class="section-lede">Move through a few real PAOA capabilities. This is an illustrative interface preview, not a live editor or compiler.</p>
+          <p class="section-kicker">03 / A CLOSER LOOK</p>
+          <h2 id="previewTitle">See the tools<br><em>before you install.</em></h2>
+          <p class="section-lede">These examples show the kinds of checks and settings PAOA provides. They are interface illustrations, not a live code analysis session.</p>
           <div class="preview-tabs" role="tablist" aria-label="PAOA feature previews">
             <button class="preview-tab is-active" id="tab-diagnostics" type="button" role="tab" aria-selected="true" aria-controls="panel-diagnostics" tabindex="0" data-preview-tab="diagnostics"><span>01</span> Diagnostics</button>
             <button class="preview-tab" id="tab-spelling" type="button" role="tab" aria-selected="false" aria-controls="panel-spelling" tabindex="-1" data-preview-tab="spelling"><span>02</span> Spelling</button>
@@ -277,14 +261,15 @@
     <section class="section workflow-section" id="workflow" aria-labelledby="workflowTitle">
       <div class="page-shell">
         <div class="section-head split-head reveal">
-          <div><p class="section-kicker">04 / THE WORKFLOW</p><h2 id="workflowTitle">Fits into the<br><em>way you work.</em></h2></div>
-          <p class="section-lede">PAOA adds a layer to Acode. Keep your existing editor setup, then connect language-specific tools when you need deeper analysis.</p>
+          <div><p class="section-kicker">04 / INSTALLATION</p><h2 id="workflowTitle">How installation<br><em>works in Acode.</em></h2></div>
+          <p class="section-lede">Acode installs plugins from ZIP files. The PAOA website does not currently publish a verified installer, so wait for an official package before installing.</p>
         </div>
         <div class="workflow-grid">
-          <article class="workflow-step reveal"><span class="step-number">01</span><div class="step-rule"></div><h3>Add PAOA to Acode</h3><p>Install the PAOA plugin package through Acode's local plugin flow.</p><span class="step-meta">ACODE → SETTINGS → PLUGINS</span></article>
-          <article class="workflow-step reveal"><span class="step-number">02</span><div class="step-rule"></div><h3>Set up your editor</h3><p>Choose your editor behavior, diagnostics, spelling preferences and appearance in PAOA's categorized settings.</p><span class="step-meta">YOUR SETTINGS / YOUR FLOW</span></article>
-          <article class="workflow-step reveal"><span class="step-number">03</span><div class="step-rule"></div><h3>Extend when needed</h3><p>Use compatible Acode language servers, formatters, runtimes and debuggers for deeper language tooling.</p><span class="step-meta">CONNECTED ACODE TOOLS</span></article>
+          <article class="workflow-step reveal"><span class="step-number">01</span><div class="step-rule"></div><h3>Get the official ZIP</h3><p>The PAOA website does not host a public installer yet. Avoid unofficial mirrors and wait for a verified project release.</p><span class="step-meta">PACKAGE NOT YET PUBLISHED HERE</span></article>
+          <article class="workflow-step reveal"><span class="step-number">02</span><div class="step-rule"></div><h3>Open Acode plugins</h3><p>When you have the official ZIP, go to Settings → Plugins, tap +, choose LOCAL, then select the file.</p><span class="step-meta">SETTINGS → PLUGINS → + → LOCAL</span></article>
+          <article class="workflow-step reveal"><span class="step-number">03</span><div class="step-rule"></div><h3>Configure PAOA</h3><p>Open PAOA settings and choose the spelling, file checks, editor controls and appearance that fit your setup.</p><span class="step-meta">CONFIGURE INSIDE ACODE</span></article>
         </div>
+        <p class="workflow-doc-link"><a href="https://docs.acode.app/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">Read Acode’s official plugin installation guide <span aria-hidden="true">↗</span></a></p>
       </div>
     </section>
 
@@ -298,22 +283,24 @@
     <section class="section community-section" id="community" aria-labelledby="communityTitle">
       <div class="page-shell community-panel reveal">
         <div class="community-ascii" aria-hidden="true"><pre>  .--------------------.
-  |  PAOA / COMMUNITY  |
+  |  PAOA / PROJECT    |
   |                    |
-  |  ASK  +  SHARE     |
-  |  BUILD +  LEARN    |
+  |  READ  +  TEST     |
+  |  REPORT + IMPROVE  |
   |                    |
   '--------------------'
         </pre></div>
-        <div class="community-copy"><p class="section-kicker">05 / THE PEOPLE AROUND THE PROJECT</p><h2 id="communityTitle">Build better,<br><em>together.</em></h2><p>Ask questions, share what you discover, report problems and help shape the next improvements. You do not need a finished project to join the conversation.</p><div class="community-actions"><a class="button button-primary button-large invite-trigger" id="discordCommunity" role="button" tabindex="0" aria-disabled="true">Join the PAOA Discord <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/nathanjison13-ops/PAOA-Community/issues" target="_blank" rel="noopener noreferrer">Report an issue on GitHub ↗</a></div></div>
+        <div class="community-copy"><p class="section-kicker">05 / HELP &amp; FEEDBACK</p><h2 id="communityTitle">Have a question?<br><em>Start here.</em></h2><p>The PAOA community chat is not open yet. For installation, use Acode’s official guide. For problems with this website, the source and issue tracker are open on GitHub.</p><div class="community-actions"><a class="button button-primary button-large" href="https://docs.acode.app/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">Read the Acode guide <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/nathanjison13-ops/PAOA-Community/issues" target="_blank" rel="noopener noreferrer">Website feedback on GitHub ↗</a></div></div>
       </div>
     </section>
 
-    <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
+        <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
       <div class="page-shell faq-layout">
         <div class="faq-heading reveal"><p class="section-kicker">06 / GOOD TO KNOW</p><h2 id="faqTitle">Before you<br><em>get started.</em></h2></div>
         <div class="faq-list">
-          <details class="faq-item reveal"><summary>What is PAOA?</summary><p>Program All in One Advanced is a free, MIT-licensed Acode plugin focused on lightweight, multi-language editor assistance.</p></details>
+          <details class="faq-item reveal"><summary>What is PAOA?</summary><p>Program All in One Advanced is a free, MIT-licensed plugin that adds spelling assistance, selected local file checks, editor controls and custom appearance to Acode.</p></details>
+          <details class="faq-item reveal"><summary>Where can I download PAOA?</summary><p>This website does not currently host a public plugin ZIP or link to a verified store listing. Do not install copies from unofficial mirrors. A verified release link should be added here when the package is published.</p></details>
+          <details class="faq-item reveal"><summary>How do I install an Acode plugin ZIP?</summary><p>In Acode, open Settings → Plugins, tap +, choose LOCAL and select the ZIP file. See the official Acode plugin guide for the current steps.</p></details>
           <details class="faq-item reveal"><summary>Does PAOA compile or run my code?</summary><p>No. PAOA can invoke Acode's configured formatter or runner, but it does not bundle a compiler, interpreter, debugger or build system. Those capabilities must come from Acode or compatible integrations you install.</p></details>
           <details class="faq-item reveal"><summary>Does the spelling checker need an internet connection?</summary><p>The bundled English (US) dictionary is stored locally, so the base spelling checks do not need a network request after installation.</p></details>
           <details class="faq-item reveal"><summary>Can I use an animated GIF as my editor background?</summary><p>Yes. PAOA supports a user-selected GIF background and an adjustable overlay. The selected file path is stored on that device, and PAOA does not impose its own file-size cap.</p></details>
@@ -327,11 +314,10 @@
     <div class="page-shell footer-main">
       <div class="footer-brand-block"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-name">PAOA<span class="brand-period">.</span><small>PROGRAM ALL IN ONE ADVANCED</small></span></a><p>Editor-focused tools for people who code on mobile.</p></div>
       <div class="footer-col"><span>EXPLORE</span><a href="#features">Features</a><a href="#preview">Preview</a><a href="#workflow">Workflow</a><a href="#faq">FAQ</a></div>
-      <div class="footer-col"><span>COMMUNITY</span><a class="invite-trigger" id="discordFooter" role="button" tabindex="0" aria-disabled="true">Discord invite</a><a href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://github.com/nathanjison13-ops/PAOA-Community/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a></div>
+      <div class="footer-col"><span>PROJECT</span><a href="https://docs.acode.app/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">Acode plugin docs ↗</a><a href="https://github.com/nathanjison13-ops/PAOA-Community" target="_blank" rel="noopener noreferrer">Website source ↗</a><a href="https://github.com/nathanjison13-ops/PAOA-Community/issues" target="_blank" rel="noopener noreferrer">Website feedback ↗</a></div>
     </div>
     <div class="page-shell footer-bottom"><span>© <span id="year">2026</span> PAOA COMMUNITY</span><span>MADE FOR THE ACODE WORKFLOW</span><a href="#top">BACK TO TOP ↑</a></div>
   </footer>
 
-  <div class="notice" id="notice" role="status" aria-live="polite"></div>
 </body>
 </html>
