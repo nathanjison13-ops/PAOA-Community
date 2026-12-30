@@ -1,66 +1,8 @@
 (() => {
   'use strict';
 
-  const config = window.PAOA_CONFIG || {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const notice = document.getElementById('notice');
-  let noticeTimer = 0;
 
-  function showNotice(message) {
-    if (!notice) return;
-    notice.textContent = message;
-    notice.classList.add('is-visible');
-    window.clearTimeout(noticeTimer);
-    noticeTimer = window.setTimeout(() => notice.classList.remove('is-visible'), 3600);
-  }
-
-  function validDiscordInvite(value) {
-    if (typeof value !== 'string') return false;
-    try {
-      const url = new URL(value.trim());
-      const validHost = url.hostname === 'discord.gg' || url.hostname === 'www.discord.gg' ||
-        url.hostname === 'discord.com' || url.hostname === 'www.discord.com';
-      const validPath = url.hostname.toLowerCase().includes('discord.gg')
-        ? /^\/[a-z0-9_-]+\/?$/i.test(url.pathname)
-        : /^\/invite\/[a-z0-9_-]+\/?$/i.test(url.pathname);
-      return url.protocol === 'https:' && validHost && validPath;
-    } catch {
-      return false;
-    }
-  }
-
-  function configureDiscordLink(link) {
-    if (!link) return;
-    if (validDiscordInvite(config.discordInvite)) {
-      link.href = config.discordInvite.trim();
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.removeAttribute('role');
-      link.removeAttribute('tabindex');
-      link.removeAttribute('aria-disabled');
-      link.classList.remove('is-unavailable');
-      return;
-    }
-
-    link.removeAttribute('href');
-    link.removeAttribute('target');
-    link.removeAttribute('rel');
-    link.setAttribute('role', 'button');
-    link.setAttribute('tabindex', '0');
-    link.setAttribute('aria-disabled', 'true');
-    link.classList.add('is-unavailable');
-    const explain = event => {
-      event.preventDefault();
-      showNotice('The PAOA Discord invite has not been configured yet.');
-    };
-    link.addEventListener('click', explain);
-    link.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      explain(event);
-    });
-  }
-
-  document.querySelectorAll('.invite-trigger').forEach(configureDiscordLink);
 
   // Mobile navigation: close after choosing a section or pressing Escape.
   const menuToggle = document.getElementById('menuToggle');
