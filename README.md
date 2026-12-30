@@ -34,6 +34,10 @@ node --test tests/*.test.cjs
 
 GitHub Actions runs these checks before publishing the repository root to GitHub Pages.
 
+## Product showcase
+
+The homepage includes an interactive exploded view of six real PAOA layers. Select a layer to highlight it in the product diagram. The section background is built in CSS, keeping the illustration responsive, lightweight and readable rather than embedding marketing claims into a flattened image.
+
 ## Design direction
 
 See [`DESIGN.md`](DESIGN.md) for the positioning, two-primary/five-secondary color system, layout strategy, conversion flow, accessibility requirements and motion principles.

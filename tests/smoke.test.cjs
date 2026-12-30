@@ -23,7 +23,7 @@ test('homepage has unique IDs and the intended product sections', () => {
   const html = read('index.html');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
-  for (const id of ['siteHeader', 'heroTitle', 'heroArt', 'features', 'preview', 'workflow', 'community', 'faq', 'discordHeader', 'discordMobile', 'discordHero', 'discordCommunity', 'discordFooter', 'notice']) {
+  for (const id of ['siteHeader', 'heroTitle', 'heroArt', 'features', 'system', 'explodedTitle', 'explodedStack', 'preview', 'workflow', 'community', 'faq', 'discordHeader', 'discordMobile', 'discordHero', 'discordCommunity', 'discordFooter', 'notice']) {
     assert.ok(ids.includes(id), `missing required element #${id}`);
   }
   assert.ok(ids.indexOf('faq') < ids.indexOf('year'), 'footer should follow the FAQ');
@@ -33,6 +33,10 @@ test('homepage has unique IDs and the intended product sections', () => {
   assert.match(html, /PAOA does not bundle compilers/);
   assert.doesNotMatch(html, /buy.?me.?a.?coffee|coffeeLink|support tier|donate/i);
   assert.doesNotMatch(html, /100,000\+|trusted by|used by thousands|customer logos/i);
+  assert.equal((html.match(/class="exploded-layer /g) || []).length, 6, 'exploded view must show six real product layers');
+  assert.equal((html.match(/data-layer-target="/g) || []).length, 6, 'each exploded layer must have an inspector control');
+  assert.match(html, /KEEP YOUR EDITOR\. ADD THE DETAILS\./);
+  assert.match(html, /ACODE REMAINS THE BASE/);
 });
 
 test('the palette contains two primary and five supporting colors with readable text', () => {
@@ -53,6 +57,9 @@ test('CSS is responsive, reduced-motion aware and avoids perpetual decorative mo
   assert.match(css, /prefers-reduced-motion:\s*no-preference/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.reveal\.is-visible/);
+  assert.match(css, /\.exploded-section::before/);
+  assert.match(css, /\.exploded-layer\.is-active/);
+  assert.match(css, /\.campaign-banner/);
   assert.match(css, /transform:\s*translateY\(18px\)/);
   assert.doesNotMatch(css, /infinite\s+(?:linear|ease|alternate)/i);
   assert.match(css, /\.diagnostic-dot\s*\{[^}]*width:\s*6px[^}]*height:\s*6px[^}]*border-radius:\s*50%/s);
@@ -220,4 +227,12 @@ test('mobile menu opens and closes with its button', () => {
   elements.menuToggle.dispatch('click');
   assert.equal(elements.menuToggle.attributes['aria-expanded'], 'false');
   assert.equal(elements.mobileNav.hidden, true);
+});
+
+test('exploded view controls are wired to the active product layer', () => {
+  const js = read('script.js');
+  assert.match(js, /querySelectorAll\('\[data-layer-target\]'\)/);
+  assert.match(js, /function activateExplodedLayer\(name\)/);
+  assert.match(js, /button\.addEventListener\('click', \(\) => activateExplodedLayer/);
+  assert.match(js, /layer\.dataset\.explodedLayer === name/);
 });

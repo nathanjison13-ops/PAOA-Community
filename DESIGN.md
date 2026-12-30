@@ -30,7 +30,8 @@ Use Obsidian as the dominant background and Signal Amber for primary actions, fo
 
 - ASCII and terminal references are used as a recognizable product motif, not as a wall of decoration.
 - Pixel geometry appears in small details, status marks and the community illustration.
-- The main product visual is a readable editor preview, not an abstract orbit, stock photo or generic 3D object.
+- The main product visual is a readable editor preview, supported by a live HTML/CSS exploded view of six real plugin layers. The exploded diagram uses selectable controls and live text instead of a flattened poster.
+- The exploded-section background uses layered radial lighting, a restrained amber grid and a subtle pixel texture. Keep feature labels as HTML for readability, responsive layout and accessibility.
 - Use disciplined grids, thin dividers, large editorial headlines and compact monospace labels.
 - The design remains dark, warm and restrained. No purple gradients, generic neon haze, or fabricated customer logos and metrics.
 
@@ -38,11 +39,12 @@ Use Obsidian as the dominant background and Signal Amber for primary actions, fo
 
 1. Hero: identify the product as an Acode plugin, state the practical value, show the editor preview, and offer feature exploration plus Discord.
 2. Product facts: Acode-native, multi-language editor assistance, local dictionary and MIT license.
-3. Capability grid: spelling, local diagnostics, editor settings, themes, portable preferences and command-palette actions.
-4. Interactive preview: let visitors inspect diagnostics, spelling and theme examples without pretending a compiler is running.
-5. Workflow: explain setup and the role of Acode integrations.
-6. Product boundaries: explain the difference between PAOA's local checks and full language tooling.
-7. Community and FAQ: provide a Discord route and GitHub issue route; answer important objections.
+3. Exploded product view: six selectable layers for the Acode editor surface, spelling, local diagnostics, native settings, appearance and GIF themes, and portable workflow commands.
+4. Capability grid: spelling, local diagnostics, editor settings, themes, portable preferences and command-palette actions.
+5. Interactive preview: let visitors inspect diagnostics, spelling and theme examples without pretending a compiler is running.
+6. Workflow: explain setup and the role of Acode integrations.
+7. Product boundaries: explain the difference between PAOA's local checks and full language tooling.
+8. Community and FAQ: provide a Discord route and GitHub issue route; answer important objections.
 
 Never fabricate adoption statistics, customer logos, testimonials, performance claims, or live compiler output. Do not promise a download until an official plugin package/release is actually hosted.
 
@@ -52,6 +54,7 @@ Never fabricate adoption statistics, customer logos, testimonials, performance c
 - Sections reveal once on intersection; the observer unobserves each revealed element.
 - Buttons and cards use small hover/focus translation and color transitions.
 - Feature tabs change instantly with clear active state and keyboard support.
+- Exploded-view controls highlight the selected layer with a short border, elevation and surface transition.
 - Avoid infinite marquees, constant parallax, cursor trails, flashing, or auto-playing carousels.
 - Animate only `opacity` and `transform` for entrance/hover movement.
 - Respect `prefers-reduced-motion`; reveal content immediately and disable smooth scrolling when reduced motion is requested.

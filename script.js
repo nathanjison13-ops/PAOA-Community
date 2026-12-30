@@ -116,6 +116,26 @@
     });
   });
 
+  // Exploded-view layer selector: highlight one real PAOA feature layer at a time.
+  const layerButtons = [...document.querySelectorAll('[data-layer-target]')];
+  const explodedStack = document.getElementById('explodedStack');
+  const explodedLayers = [...document.querySelectorAll('[data-exploded-layer]')];
+  function activateExplodedLayer(name) {
+    if (explodedStack) explodedStack.dataset.activeLayer = name;
+    layerButtons.forEach(button => {
+      const active = button.dataset.layerTarget === name;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    explodedLayers.forEach(layer => {
+      layer.classList.toggle('is-active', layer.dataset.explodedLayer === name);
+    });
+  }
+  layerButtons.forEach(button => {
+    button.addEventListener('click', () => activateExplodedLayer(button.dataset.layerTarget));
+  });
+  if (layerButtons.length) activateExplodedLayer(layerButtons[0].dataset.layerTarget);
+
   // Reveal once as content enters view. If motion is reduced or IO is unavailable,
   // content remains visible without movement.
   const revealItems = document.querySelectorAll('.reveal');
