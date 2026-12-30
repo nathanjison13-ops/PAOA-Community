@@ -22,6 +22,10 @@ test('homepage has unique IDs and all redesign sections', () => {
   assert.match(html, /data-theme="blue"/);
   assert.match(html, /class="skeleton-screen"/);
   assert.doesNotMatch(html, /compareSlider|pixel-section|hero-wordmark/);
+  assert.ok(html.includes('class="plugin-window art-layer"'), 'hero must show the plugin inside an editor window');
+  assert.ok(html.includes('class="plugin-tools"'), 'desktop preview must include the docked PAOA tools panel');
+  assert.ok(html.includes('class="plugin-mobile-panel"'), 'mobile preview must include a compact PAOA panel');
+  assert.doesNotMatch(html, /class="art-orbit|class="art-letter|class="art-shape/, 'remove the abstract P orbit artwork');
 });
 
 test('the brand palette has exactly two support colors and one lime accent', () => {
@@ -57,6 +61,11 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /background-color var\(--color-speed\)/);
   assert.match(css, /@keyframes hero-enter/);
   assert.match(css, /@keyframes ticker-scroll/);
+  assert.match(css, /\.plugin-diagnostic-dot\s*\{[^}]*width:6px[^}]*height:6px[^}]*border-radius:50%/);
+  assert.match(css, /\.plugin-diagnostic-dot\.error\{background:rgb\(239,83,83\)\}/);
+  assert.match(css, /\.plugin-diagnostic-dot\.warning\{background:rgb\(237,181,66\)\}/);
+  assert.match(css, /\.plugin-diagnostic-dot\.clean\{background:rgb\(91,190,126\)\}/);
+  assert.match(css, /\.plugin-mobile-panel\s*\{[\s\S]*?display:flex/);
 });
 
 test('support and accent colors meet readable contrast targets', () => {

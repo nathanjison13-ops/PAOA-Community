@@ -98,22 +98,90 @@
           <div class="hero-note hero-enter"><span>BUILT FOR ACODE</span><i></i><span>MULTIPLE LANGUAGES</span><i></i><span>COMMUNITY-LED</span></div>
         </div>
 
-        <div class="hero-art" id="heroArt" aria-label="Original animated PAOA community illustration">
-          <div class="art-halo art-layer" data-depth="1" aria-hidden="true"></div>
-          <div class="art-orbit art-layer" data-depth="2" aria-hidden="true"><span></span><i></i><b></b></div>
-          <div class="art-shape art-shape-back art-layer" data-depth="1" aria-hidden="true"></div>
-          <div class="art-shape art-shape-main art-layer" data-depth="3" aria-hidden="true">
-            <span class="art-letter">P</span>
-            <span class="art-letter-dot">.</span>
+        <div class="hero-art plugin-art" id="heroArt" role="img" aria-label="PAOA shown as an integrated extension panel inside an Acode-style code editor">
+          <div class="plugin-window art-layer" data-depth="1">
+            <div class="plugin-titlebar">
+              <div class="plugin-title-brand">
+                <span class="plugin-acode-mark" aria-hidden="true">&lt;/&gt;</span>
+                <span class="plugin-app-name">ACODE</span>
+                <span class="plugin-title-divider">/</span>
+                <span class="plugin-project-name">workspace</span>
+              </div>
+              <div class="plugin-title-meta"><span class="plugin-title-dot"></span> editor session</div>
+              <div class="plugin-window-actions" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <div class="plugin-layout">
+              <nav class="plugin-activity-rail" aria-hidden="true">
+                <span class="plugin-rail-button active"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h6l2 2h8v11H4z"/><path d="M4 9h16"/></svg></span>
+                <span class="plugin-rail-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg></span>
+                <span class="plugin-rail-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5 3.5 9.5 8 14"/><path d="M16 19l4.5-4.5L16 10"/><path d="m14 4-4 16"/></svg></span>
+                <span class="plugin-rail-spacer"></span>
+                <span class="plugin-rail-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="m19.4 13.5 1.1.9-1.4 2.4-1.4-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.5h-2.8l-.3-1.5a7.8 7.8 0 0 1-1.4-.8l-1.4.5-1.4-2.4 1.1-.9a7 7 0 0 1 0-1.6l-1.1-.9 1.4-2.4 1.4.5a7.8 7.8 0 0 1 1.4-.8l.3-1.5h2.8l.2 1.5a7.8 7.8 0 0 1 1.4.8l1.4-.5 1.4 2.4-1.1.9a7 7 0 0 1 0 1.6Z"/></svg></span>
+              </nav>
+              <aside class="plugin-explorer">
+                <div class="plugin-pane-heading">EXPLORER <span>···</span></div>
+                <div class="plugin-project-row"><span>⌄</span> PAOA WORKSPACE</div>
+                <div class="plugin-file-row selected"><span class="plugin-file-icon cpp">C++</span> main.cpp</div>
+                <div class="plugin-file-row"><span class="plugin-file-icon css">#</span> styles.css</div>
+                <div class="plugin-file-row"><span class="plugin-file-icon js">JS</span> config.js</div>
+                <div class="plugin-file-row"><span class="plugin-file-icon json">{ }</span> settings.json</div>
+              </aside>
+              <section class="plugin-editor">
+                <div class="plugin-editor-tabs">
+                  <span class="plugin-editor-tab selected"><i class="plugin-tab-mark"></i> main.cpp <b>×</b></span>
+                  <span class="plugin-editor-tab secondary">styles.css</span>
+                  <span class="plugin-editor-more">···</span>
+                </div>
+                <div class="plugin-code-area">
+                  <div class="plugin-code-line"><span class="plugin-line-number">1</span><code><span class="syntax-include">#include</span> <span class="syntax-header">&lt;iostream&gt;</span></code></div>
+                  <div class="plugin-code-line"><span class="plugin-line-number">2</span><code><span class="syntax-include">#include</span> <span class="syntax-header">&lt;vector&gt;</span></code></div>
+                  <div class="plugin-code-line blank"><span class="plugin-line-number">3</span><code></code></div>
+                  <div class="plugin-code-line"><span class="plugin-line-number">4</span><code><span class="syntax-keyword">int</span> <span class="syntax-function">main</span>() {</code></div>
+                  <div class="plugin-code-line issue-line"><span class="plugin-line-number">5</span><code>  <span class="syntax-keyword">const</span> <span class="syntax-keyword">int</span> total = <span class="syntax-number">3</span></code></div>
+                  <div class="plugin-code-line"><span class="plugin-line-number">6</span><code>  std::cout &lt;&lt; total &lt;&lt; <span class="syntax-string">" ready"</span>;</code></div>
+                  <div class="plugin-code-line"><span class="plugin-line-number">7</span><code>  <span class="syntax-keyword">return</span> <span class="syntax-number">0</span>;</code></div>
+                  <div class="plugin-code-line"><span class="plugin-line-number">8</span><code>}</code></div>
+                  <div class="plugin-code-line blank"><span class="plugin-line-number">9</span><code></code></div>
+                  <div class="plugin-code-line comment"><span class="plugin-line-number">10</span><code><span class="syntax-comment">// PAOA editor tools</span></code></div>
+                  <span class="plugin-code-cursor" aria-hidden="true"></span>
+                </div>
+                <div class="plugin-mobile-panel">
+                  <div class="plugin-mobile-brand"><span class="plugin-mobile-glyph">&lt;/&gt;</span><span><b>PAOA Advanced</b><small>EDITOR ENHANCEMENTS</small></span><span class="plugin-mobile-gear" aria-hidden="true">⚙</span></div>
+                  <div class="plugin-mobile-counts"><span><i class="plugin-diagnostic-dot error"></i> 1 Error</span><span><i class="plugin-diagnostic-dot warning"></i> 2 Warnings</span></div>
+                </div>
+              </section>
+              <aside class="plugin-tools">
+                <div class="plugin-tools-heading">
+                  <span class="plugin-paoa-glyph">&lt;/&gt;</span>
+                  <span class="plugin-tools-name"><b>PAOA</b><small>ADVANCED</small></span>
+                  <span class="plugin-tools-version">0.3.9</span>
+                </div>
+                <div class="plugin-tools-tabs"><span class="active">DIAGNOSTICS</span><span>SETTINGS</span></div>
+                <div class="plugin-tools-summary">
+                  <span><i class="plugin-diagnostic-dot error"></i> 1 Error</span>
+                  <span><i class="plugin-diagnostic-dot warning"></i> 2 Warnings</span>
+                </div>
+                <div class="plugin-diagnostic-item"><i class="plugin-diagnostic-dot error"></i><span><b>Expected ';'</b><small>main.cpp · Line 5</small></span></div>
+                <div class="plugin-diagnostic-item"><i class="plugin-diagnostic-dot warning"></i><span><b>Review declaration</b><small>main.cpp · Line 5</small></span></div>
+                <div class="plugin-tools-divider"></div>
+                <div class="plugin-tools-section-label">EDITOR SETTINGS</div>
+                <div class="plugin-setting-row"><span>Theme</span><b>Match editor</b></div>
+                <div class="plugin-setting-row"><span>Diagnostics</span><b class="plugin-setting-enabled">On</b></div>
+              </aside>
+            </div>
+            <div class="plugin-problems-bar">
+              <div class="plugin-problems-label">PROBLEMS <b>03</b></div>
+              <span><i class="plugin-diagnostic-dot error"></i> 1</span>
+              <span><i class="plugin-diagnostic-dot warning"></i> 2</span>
+              <span class="plugin-problems-muted">OUTPUT</span>
+              <span class="plugin-problems-muted">TERMINAL</span>
+              <span class="plugin-problems-right">PAOA · C++</span>
+            </div>
+            <div class="plugin-statusbar">
+              <span class="plugin-statusbar-ready"><i class="plugin-diagnostic-dot clean"></i> PAOA READY</span>
+              <span>main.cpp</span><span>Ln 5, Col 20</span><span>UTF-8</span><span class="plugin-statusbar-language">C++</span>
+            </div>
           </div>
-          <div class="art-shape art-shape-cutout art-layer" data-depth="4" aria-hidden="true"></div>
-          <div class="art-spark spark-one" aria-hidden="true"><svg class="icon icon-sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div>
-          <div class="art-spark spark-two" aria-hidden="true"><svg class="icon icon-sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div>
-          <div class="art-float art-float-one art-layer" data-depth="4"><span class="float-icon"><svg class="icon icon-sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></span><span>SHARE IDEAS</span></div>
-          <div class="art-float art-float-two art-layer" data-depth="2"><span class="float-dot"></span><span>MAKE SOMETHING</span></div>
-          <div class="art-float art-float-three art-layer" data-depth="5"><span class="float-symbol"><svg class="icon icon-code" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span><span>LEARN TOGETHER</span></div>
-          <span class="art-caption art-caption-left">PAOA / 001</span>
-          <span class="art-caption art-caption-right">MADE TO BE SHARED</span>
         </div>
       </div>
       <div class="hero-bottom page-shell"><span>SCROLL A LITTLE</span><span class="scroll-cue" aria-hidden="true"></span><span>THERE'S MORE TO EXPLORE</span></div>
