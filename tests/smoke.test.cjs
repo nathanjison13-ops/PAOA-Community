@@ -80,6 +80,11 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /\.pixel-computer\s*\{/);
   assert.match(css, /\.pixel-shell\s*\{/);
   assert.match(css, /image-rendering:pixelated/);
+  assert.match(css, /@keyframes pixel-computer-float/);
+  assert.match(css, /@keyframes pixel-screen-scan/);
+  assert.match(css, /@keyframes pixel-glass-glide/);
+  assert.match(css, /body\.page-hidden \.pixel-computer/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.pixel-computer/);
   assert.match(css, /\.feature-card::before/);
   assert.match(css, /\.nav-glyph\s*\{/);
   assert.match(css, /\.feature-icon::after\s*\{/);
