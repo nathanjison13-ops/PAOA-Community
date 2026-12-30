@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FFF0E6">
+  <meta name="theme-color" content="#090806">
   <meta name="description" content="Discover PAOA, an Acode plugin for editor enhancements across multiple programming languages. Explore features, contribute ideas, and connect with the PAOA community.">
   <meta property="og:title" content="PAOA Community">
   <meta property="og:description" content="Make more with Acode. Build better with PAOA.">
@@ -11,10 +11,10 @@
   <title>PAOA Community — Make more with Acode</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230-3">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261230-4">
   <script src="config.js?v=20261229-3" defer></script>
-  <script src="script.js?v=20261230-3" defer></script>
+  <script src="script.js?v=20261230-4" defer></script>
 </head>
 <body data-theme="peach">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -36,7 +36,10 @@
           <span class="skeleton-line body smaller"></span>
           <span class="skeleton-button"></span>
         </div>
-        <div class="skeleton-art"><span></span><i></i><b></b></div>
+        <div class="skeleton-art"><pre aria-hidden="true">+----------------------+
+|  PAOA // ACODE       |
+|  [READY]  [01]       |
++----------------------+</pre></div>
       </div>
       <div class="skeleton-rail"></div>
       <div class="skeleton-section">
@@ -51,15 +54,15 @@
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="PAOA Community home">
-        <span class="brand-symbol" aria-hidden="true">P<span>.</span></span>
+        <span class="brand-symbol" aria-hidden="true">&gt;_</span>
         <span class="brand-word">PAOA <small>COMMUNITY</small></span>
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#participate">Contribute</a>
-        <a href="#faq">FAQ</a>
-        <a href="#about">About</a>
+        <a href="#features"><span class="nav-glyph" aria-hidden="true">[01]</span><span class="nav-label">Features</span></a>
+        <a href="#participate"><span class="nav-glyph" aria-hidden="true">[02]</span><span class="nav-label">Contribute</span></a>
+        <a href="#faq"><span class="nav-glyph" aria-hidden="true">[03]</span><span class="nav-label">FAQ</span></a>
+        <a href="#about"><span class="nav-glyph" aria-hidden="true">[04]</span><span class="nav-label">About</span></a>
       </nav>
 
       <div class="header-actions">
@@ -88,100 +91,55 @@
     <section class="hero page-section" id="top" data-theme="peach" aria-labelledby="heroTitle">
       <div class="hero-inner page-shell">
         <div class="hero-copy">
-          <p class="eyebrow hero-enter"><span class="eyebrow-dot"></span> ACODE PLUGIN • MULTI-LANGUAGE EDITOR ENHANCEMENTS</p>
+          <p class="eyebrow hero-enter"><span class="eyebrow-dot"></span> [ ACODE PLUGIN / COMMUNITY TERMINAL ]</p>
           <h1 id="heroTitle" class="hero-enter hero-title">Make more with Acode.<br>Build better with <em>PAOA.</em></h1>
           <p class="hero-description hero-enter">Program All in One Advanced brings together editor enhancements for Acode and multiple programming languages. Explore what PAOA offers, share ideas, and help shape what comes next.</p>
           <div class="hero-actions hero-enter">
             <a class="button button-accent button-large" href="#features">Explore features <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
             <a class="text-link" href="#participate">How to take part <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
           </div>
-          <div class="hero-note hero-enter"><span>BUILT FOR ACODE</span><i></i><span>MULTIPLE LANGUAGES</span><i></i><span>COMMUNITY-LED</span></div>
+          <div class="hero-note hero-enter"><span>[ ACODE ]</span><i></i><span>[ MULTI-LANGUAGE ]</span><i></i><span>[ COMMUNITY ]</span></div>
         </div>
 
-        <div class="hero-art plugin-art" id="heroArt" role="img" aria-label="PAOA shown as an integrated extension panel inside an Acode-style code editor">
-          <div class="plugin-window art-layer" data-depth="1">
-            <div class="plugin-titlebar">
-              <div class="plugin-title-brand">
-                <span class="plugin-acode-mark" aria-hidden="true">&lt;/&gt;</span>
-                <span class="plugin-app-name">ACODE</span>
-                <span class="plugin-title-divider">/</span>
-                <span class="plugin-project-name">workspace</span>
+        <div class="hero-art ascii-terminal" id="heroArt" role="img" aria-label="Illustrative ASCII computer terminal showing a PAOA workspace and sample status output">
+          <div class="terminal-window">
+            <div class="terminal-titlebar">
+              <span class="terminal-title"><i class="terminal-led"></i> PAOA // COMMUNITY TERMINAL</span>
+              <span class="terminal-meta">TTY 01 / ACODE</span>
+            </div>
+            <div class="terminal-screen">
+              <div class="terminal-overline">+ SESSION PREVIEW ----------------------------------+</div>
+              <pre class="terminal-ascii-hero" aria-hidden="true">
+          .------------------------------------------------.
+         /  PAOA :: PROGRAM ALL IN ONE ADVANCED           /|
+        /------------------------------------------------/ |
+        |  [FILES]     main.cpp          [TOOLS]          | |
+        |  ------------------------------------------------ |
+        |  &gt; #include &lt;iostream&gt;       [01] STATUS       | |
+        |  &gt; int main() {               [OK] EDITOR       | |
+        |  &gt;   return 0;                [--] WORKSPACE    | |
+        |  &gt; }                          [--] COMMUNITY    | |
+        |                                                  | /
+        '------------------------------------------------' /
+                 |  |                         |  |
+            .--------------------------------------.
+            |          ACODE / MOBILE WORKSPACE     |
+            '--------------------------------------'
+              </pre>
+              <div class="terminal-command">
+                <span class="terminal-prompt">paoa@acode:~$</span>
+                <span>status --summary</span>
+                <span class="terminal-cursor" aria-hidden="true"></span>
               </div>
-              <div class="plugin-title-meta"><span class="plugin-title-dot"></span> editor session</div>
-              <div class="plugin-window-actions" aria-hidden="true"><i></i><i></i><i></i></div>
-            </div>
-            <div class="plugin-layout">
-              <nav class="plugin-activity-rail" aria-hidden="true">
-                <span class="plugin-rail-button active"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h6l2 2h8v11H4z"/><path d="M4 9h16"/></svg></span>
-                <span class="plugin-rail-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg></span>
-                <span class="plugin-rail-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5 3.5 9.5 8 14"/><path d="M16 19l4.5-4.5L16 10"/><path d="m14 4-4 16"/></svg></span>
-                <span class="plugin-rail-spacer"></span>
-                <span class="plugin-rail-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="m19.4 13.5 1.1.9-1.4 2.4-1.4-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.5h-2.8l-.3-1.5a7.8 7.8 0 0 1-1.4-.8l-1.4.5-1.4-2.4 1.1-.9a7 7 0 0 1 0-1.6l-1.1-.9 1.4-2.4 1.4.5a7.8 7.8 0 0 1 1.4-.8l.3-1.5h2.8l.2 1.5a7.8 7.8 0 0 1 1.4.8l1.4-.5 1.4 2.4-1.1.9a7 7 0 0 1 0 1.6Z"/></svg></span>
-              </nav>
-              <aside class="plugin-explorer">
-                <div class="plugin-pane-heading">EXPLORER <span>···</span></div>
-                <div class="plugin-project-row"><span>⌄</span> PAOA WORKSPACE</div>
-                <div class="plugin-file-row selected"><span class="plugin-file-icon cpp">C++</span> main.cpp</div>
-                <div class="plugin-file-row"><span class="plugin-file-icon css">#</span> styles.css</div>
-                <div class="plugin-file-row"><span class="plugin-file-icon js">JS</span> config.js</div>
-                <div class="plugin-file-row"><span class="plugin-file-icon json">{ }</span> settings.json</div>
-              </aside>
-              <section class="plugin-editor">
-                <div class="plugin-editor-tabs">
-                  <span class="plugin-editor-tab selected"><i class="plugin-tab-mark"></i> main.cpp <b>×</b></span>
-                  <span class="plugin-editor-tab secondary">styles.css</span>
-                  <span class="plugin-editor-more">···</span>
-                </div>
-                <div class="plugin-code-area">
-                  <div class="plugin-code-line"><span class="plugin-line-number">1</span><code><span class="syntax-include">#include</span> <span class="syntax-header">&lt;iostream&gt;</span></code></div>
-                  <div class="plugin-code-line"><span class="plugin-line-number">2</span><code><span class="syntax-include">#include</span> <span class="syntax-header">&lt;vector&gt;</span></code></div>
-                  <div class="plugin-code-line blank"><span class="plugin-line-number">3</span><code></code></div>
-                  <div class="plugin-code-line"><span class="plugin-line-number">4</span><code><span class="syntax-keyword">int</span> <span class="syntax-function">main</span>() {</code></div>
-                  <div class="plugin-code-line issue-line"><span class="plugin-line-number">5</span><code>  <span class="syntax-keyword">const</span> <span class="syntax-keyword">int</span> total = <span class="syntax-number">3</span></code></div>
-                  <div class="plugin-code-line"><span class="plugin-line-number">6</span><code>  std::cout &lt;&lt; total &lt;&lt; <span class="syntax-string">" ready"</span>;</code></div>
-                  <div class="plugin-code-line"><span class="plugin-line-number">7</span><code>  <span class="syntax-keyword">return</span> <span class="syntax-number">0</span>;</code></div>
-                  <div class="plugin-code-line"><span class="plugin-line-number">8</span><code>}</code></div>
-                  <div class="plugin-code-line blank"><span class="plugin-line-number">9</span><code></code></div>
-                  <div class="plugin-code-line comment"><span class="plugin-line-number">10</span><code><span class="syntax-comment">// PAOA editor tools</span></code></div>
-                  <span class="plugin-code-cursor" aria-hidden="true"></span>
-                </div>
-                <div class="plugin-mobile-panel">
-                  <div class="plugin-mobile-brand"><span class="plugin-mobile-glyph">&lt;/&gt;</span><span><b>PAOA Advanced</b><small>EDITOR ENHANCEMENTS</small></span><span class="plugin-mobile-gear" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="m19.4 13.5 1.1.9-1.4 2.4-1.4-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.5h-2.8l-.3-1.5a7.8 7.8 0 0 1-1.4-.8l-1.4.5-1.4-2.4 1.1-.9a7 7 0 0 1 0-1.6l-1.1-.9 1.4-2.4 1.4.5a7.8 7.8 0 0 1 1.4-.8l.3-1.5h2.8l.2 1.5a7.8 7.8 0 0 1 1.4.8l1.4-.5 1.4 2.4-1.1.9a7 7 0 0 1 0 1.6Z"/></svg></span></div>
-                  <div class="plugin-mobile-counts"><span><i class="plugin-diagnostic-dot error"></i> 1 Error</span><span><i class="plugin-diagnostic-dot warning"></i> 2 Warnings</span></div>
-                </div>
-              </section>
-              <aside class="plugin-tools">
-                <div class="plugin-tools-heading">
-                  <span class="plugin-paoa-glyph">&lt;/&gt;</span>
-                  <span class="plugin-tools-name"><b>PAOA</b><small>ADVANCED</small></span>
-                  <span class="plugin-tools-version">0.3.9</span>
-                </div>
-                <div class="plugin-tools-tabs"><span class="active">DIAGNOSTICS</span><span>SETTINGS</span></div>
-                <div class="plugin-tools-summary">
-                  <span><i class="plugin-diagnostic-dot error"></i> 1 Error</span>
-                  <span><i class="plugin-diagnostic-dot warning"></i> 2 Warnings</span>
-                </div>
-                <div class="plugin-diagnostic-item"><i class="plugin-diagnostic-dot error"></i><span><b>Expected ';'</b><small>main.cpp · Line 5</small></span></div>
-                <div class="plugin-diagnostic-item"><i class="plugin-diagnostic-dot warning"></i><span><b>Review declaration</b><small>main.cpp · Line 5</small></span></div>
-                <div class="plugin-tools-divider"></div>
-                <div class="plugin-tools-section-label">EDITOR SETTINGS</div>
-                <div class="plugin-setting-row"><span>Theme</span><b>Match editor</b></div>
-                <div class="plugin-setting-row"><span>Diagnostics</span><b class="plugin-setting-enabled">On</b></div>
-              </aside>
-            </div>
-            <div class="plugin-problems-bar">
-              <div class="plugin-problems-label">PROBLEMS <b>03</b></div>
-              <span><i class="plugin-diagnostic-dot error"></i> 1</span>
-              <span><i class="plugin-diagnostic-dot warning"></i> 2</span>
-              <span class="plugin-problems-muted">OUTPUT</span>
-              <span class="plugin-problems-muted">TERMINAL</span>
-              <span class="plugin-problems-right">PAOA · C++</span>
-            </div>
-            <div class="plugin-statusbar">
-              <span class="plugin-statusbar-ready"><i class="plugin-diagnostic-dot clean"></i> PAOA READY</span>
-              <span>main.cpp</span><span>Ln 5, Col 20</span><span>UTF-8</span><span class="plugin-statusbar-language">C++</span>
+              <div class="terminal-output">
+                <p><b>[ OK ]</b> PAOA community preview loaded</p>
+                <p><b>[ INFO ]</b> editor-first workflow / multi-language focus</p>
+                <p><b>[ READY ]</b> explore features, contribute, connect</p>
+              </div>
+              <div class="terminal-bottomline"><span>USER: COMMUNITY</span><span>MODE: PREVIEW</span><span>STATUS: READY</span></div>
             </div>
           </div>
+          <p class="terminal-caption">FIG. 01 / ASCII WORKSPACE ILLUSTRATION</p>
         </div>
       </div>
       <div class="hero-bottom page-shell"><span>SCROLL A LITTLE</span><span class="scroll-cue" aria-hidden="true"></span><span>THERE'S MORE TO EXPLORE</span></div>

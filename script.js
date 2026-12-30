@@ -139,22 +139,9 @@
     }, { passive: true });
   }
 
-  // Scroll palette: the whole canvas changes between the two support colors
-  // as the center of the viewport passes through each themed section.
-  const themeSections = [...document.querySelectorAll('[data-theme]')];
-  if ('IntersectionObserver' in window && themeSections.length) {
-    const themeObserver = new IntersectionObserver(entries => {
-      const active = entries.filter(entry => entry.isIntersecting)
-        .sort((a, b) => Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - window.innerHeight / 2)
-          - Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - window.innerHeight / 2))[0];
-      if (active) {
-        document.body.dataset.theme = active.target.dataset.theme;
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute('content', active.target.dataset.theme === 'blue' ? '#1826A8' : '#FFF0E6');
-      }
-    }, { threshold: 0, rootMargin: '-42% 0px -42% 0px' });
-    themeSections.forEach(section => themeObserver.observe(section));
-  }
+  // Keep browser chrome aligned with the fixed terminal palette.
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', '#090806');
 
   // Enter elements once as they reach the viewport; skip all movement when reduced motion is requested.
   const revealItems = document.querySelectorAll('.reveal');

@@ -22,19 +22,22 @@ test('homepage has unique IDs and all redesign sections', () => {
   assert.match(html, /data-theme="blue"/);
   assert.match(html, /class="skeleton-screen"/);
   assert.doesNotMatch(html, /compareSlider|pixel-section|hero-wordmark/);
-  assert.ok(html.includes('class="plugin-window art-layer"'), 'hero must show the plugin inside an editor window');
-  assert.ok(html.includes('class="plugin-tools"'), 'desktop preview must include the docked PAOA tools panel');
-  assert.ok(html.includes('class="plugin-mobile-panel"'), 'mobile preview must include a compact PAOA panel');
-  assert.doesNotMatch(html, /class="art-orbit|class="art-letter|class="art-shape/, 'remove the abstract P orbit artwork');
+  assert.ok(html.includes('class="ascii-terminal"'), 'hero must use the ASCII terminal illustration');
+  assert.ok(html.includes('class="terminal-ascii-hero"'), 'hero must contain the ASCII workspace artwork');
+  assert.ok(html.includes('class="terminal-window"'), 'hero must frame the artwork as a terminal window');
+  assert.ok(html.includes('class="nav-glyph"'), 'navigation must use the compact VS Code-style left rail');
+  assert.doesNotMatch(html, /class="plugin-window|class="plugin-tools|class="plugin-art|class="art-orbit|class="art-letter|class="art-shape/, 'remove the previous editor mockup and orbit artwork');
 });
 
-test('the brand palette has exactly two support colors and one lime accent', () => {
+test('the site uses a black and amber ASCII terminal palette', () => {
   const css = read('styles.css');
-  assert.match(css, /--support-a:#FFF0E6/i);
-  assert.match(css, /--support-b:#1826A8/i);
-  assert.match(css, /--accent:#D8FF3E/i);
-  const colors = [...new Set([...css.matchAll(/#(?:[0-9a-f]{6})/gi)].map(match => match[0].toUpperCase()))].sort();
-  assert.deepEqual(colors, ['#FFF0E6', '#1826A8', '#D8FF3E'].sort());
+  assert.match(css, /--terminal-bg:#090806/i);
+  assert.match(css, /--terminal-amber:#c18a45/i);
+  assert.match(css, /--terminal-bright:#ffc16b/i);
+  assert.match(css, /background-size:24px 24px/);
+  assert.match(css, /repeating-linear-gradient\(to bottom/i);
+  assert.match(css, /\.site-header\s*\{[^}]*position:fixed!important/);
+  assert.match(css, /main\s*\{[^}]*padding-left:86px/);
 });
 
 test('all icons use one accessible inline SVG system', () => {
@@ -66,9 +69,10 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /\.plugin-diagnostic-dot\.error\{background:rgb\(239,83,83\)\}/);
   assert.match(css, /\.plugin-diagnostic-dot\.warning\{background:rgb\(237,181,66\)\}/);
   assert.match(css, /\.plugin-diagnostic-dot\.clean\{background:rgb\(91,190,126\)\}/);
-  assert.match(css, /\.plugin-mobile-panel\s*\{[^}]*display:flex/);
-  assert.match(css, /\.plugin-layout\{grid-template-columns:29px minmax\(0,1fr\);min-height:301px\}/);
-  assert.match(html, /plugin-mobile-gear[^<]*<svg/);
+  assert.match(css, /\.terminal-window\s*\{/);
+  assert.match(css, /\.terminal-ascii-hero\s*\{/);
+  assert.match(css, /\.nav-glyph\s*\{/);
+  assert.match(html, /class="terminal-command"/);
 });
 
 test('support and accent colors meet readable contrast targets', () => {
@@ -81,8 +85,8 @@ test('support and accent colors meet readable contrast targets', () => {
     const values = [linear(a), linear(b)].sort((x, y) => y - x);
     return (values[0] + 0.05) / (values[1] + 0.05);
   };
-  assert.ok(contrast('#FFF0E6', '#1826A8') >= 7, 'support colors should exceed WCAG AAA normal-text contrast');
-  assert.ok(contrast('#D8FF3E', '#1826A8') >= 4.5, 'accent button text should meet WCAG AA');
+  assert.ok(contrast('#DFC49C', '#090806') >= 4.5, 'terminal text should meet WCAG AA');
+  assert.ok(contrast('#FFC16B', '#090806') >= 4.5, 'bright amber highlights should meet WCAG AA');
 });
 
 test('JavaScript parses without syntax errors', () => {
