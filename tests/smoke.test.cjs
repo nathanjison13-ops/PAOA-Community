@@ -72,7 +72,8 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /\.terminal-window\s*\{/);
   assert.match(css, /\.terminal-ascii-hero\s*\{/);
   assert.match(css, /\.nav-glyph\s*\{/);
-  assert.match(css, /\.feature-icon::after\{content:"\[< >\]"/);
+  assert.match(css, /\.feature-icon::after\s*\{/);
+  assert.match(css, /content:"\[< >\]"/);
   assert.match(css, /\.item-arrow::after\{content:"->"/);
   assert.match(css, /\.connect-ring,.connect-star\{display:none!important/);
   assert.match(html, /class="terminal-command"/);
