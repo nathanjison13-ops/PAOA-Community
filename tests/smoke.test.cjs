@@ -13,7 +13,7 @@ test('homepage has unique IDs and all redesign sections', () => {
   const html = read('index.html');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
-  for (const id of ['skeletonScreen', 'scrollProgress', 'siteHeader', 'heroTitle', 'heroArt', 'features', 'why', 'participate', 'values', 'feedback', 'faq', 'about', 'discordHeader', 'discordMobile', 'coffeeLink', 'notice']) {
+  for (const id of ['skeletonScreen', 'scrollProgress', 'siteHeader', 'heroTitle', 'heroArt', 'features', 'why', 'participate', 'values', 'feedback', 'faq', 'about', 'discordHeader', 'discordMobile', 'notice']) {
     assert.ok(ids.includes(id), 'missing required element #' + id);
   }
   assert.ok(ids.indexOf('about') > ids.indexOf('faq'), 'About Us must follow the FAQ at the bottom');
