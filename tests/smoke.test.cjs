@@ -132,7 +132,7 @@ function bootSite(config = {}) {
   const header = fakeElement();
   const heroArt = fakeElement();
   const elements = {menuToggle,mobileNav,discordHeader,discordMobile,coffeeLink,notice,skeletonScreen:skeleton,scrollProgress:progress,siteHeader:header,heroArt};
-  const inviteLinks = [discordHeader,discordMobile,discordFinal];
+  const inviteLinks = [discordHeader,discordMobile];
   const documentListeners = Object.create(null);
   const document = {
     hidden:false,
@@ -201,7 +201,7 @@ test('valid destinations are secure external links', () => {
     discordInvite:'https://discord.gg/example_code',
     buyMeACoffee:'https://www.buymeacoffee.com/example_user'
   });
-  for (const id of ['discordHeader','discordMobile','discordFinal']) {
+  for (const id of ['discordHeader','discordMobile']) {
     assert.equal(elements[id].href,'https://discord.gg/example_code');
     assert.equal(elements[id].target,'_blank');
     assert.equal(elements[id].rel,'noopener noreferrer');

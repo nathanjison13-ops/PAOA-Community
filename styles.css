@@ -493,3 +493,6 @@ body[data-theme="blue"] .button-quiet:hover{background:rgba(255,240,230,.08)}
  .header-actions .invite-trigger{min-height:39px;padding-inline:12px;gap:7px;font-size:10px}
  .header-actions .invite-trigger .icon{width:13px;height:13px}
 }
+
+/* The About Us footer content should use the full page-shell width. */
+.about-section .footer-inner{display:block}
