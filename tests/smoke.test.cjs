@@ -25,6 +25,8 @@ test('homepage has unique IDs and all redesign sections', () => {
   assert.ok(html.includes('class="hero-art ascii-terminal"'), 'hero must use the ASCII terminal illustration');
   assert.ok(html.includes('class="terminal-ascii-hero"'), 'hero must contain the ASCII workspace artwork');
   assert.ok(html.includes('class="terminal-window"'), 'hero must frame the artwork as a terminal window');
+  assert.ok(html.includes('class="pixel-computer"'), 'hero must include a pixel-art computer');
+  assert.ok(html.includes('class="terminal-pixel-panel"'), 'pixel art must sit inside the terminal composition');
   assert.ok(html.includes('class="nav-glyph"'), 'navigation must use the compact VS Code-style left rail');
   assert.doesNotMatch(html, /class="plugin-window|class="plugin-tools|class="plugin-art|class="art-orbit|class="art-letter|class="art-shape/, 'remove the previous editor mockup and orbit artwork');
 });
@@ -75,6 +77,10 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /\.plugin-diagnostic-dot\.clean\{background:rgb\(91,190,126\)\}/);
   assert.match(css, /\.terminal-window\s*\{/);
   assert.match(css, /\.terminal-ascii-hero\s*\{/);
+  assert.match(css, /\.pixel-computer\s*\{/);
+  assert.match(css, /\.pixel-shell\s*\{/);
+  assert.match(css, /image-rendering:pixelated/);
+  assert.match(css, /\.feature-card::before/);
   assert.match(css, /\.nav-glyph\s*\{/);
   assert.match(css, /\.feature-icon::after\s*\{/);
   assert.match(css, /content:"\[< >\]"/);
