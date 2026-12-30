@@ -65,7 +65,9 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /\.plugin-diagnostic-dot\.error\{background:rgb\(239,83,83\)\}/);
   assert.match(css, /\.plugin-diagnostic-dot\.warning\{background:rgb\(237,181,66\)\}/);
   assert.match(css, /\.plugin-diagnostic-dot\.clean\{background:rgb\(91,190,126\)\}/);
-  assert.match(css, /\.plugin-mobile-panel\s*\{[\s\S]*?display:flex/);
+  assert.match(css, /\.plugin-mobile-panel\s*\{[^}]*display:flex/);
+  assert.match(css, /\.plugin-layout\{grid-template-columns:29px minmax\(0,1fr\);min-height:301px\}/);
+  assert.match(html, /plugin-mobile-gear[^<]*<svg/);
 });
 
 test('support and accent colors meet readable contrast targets', () => {
