@@ -55,6 +55,7 @@ test('all icons use one accessible inline SVG system', () => {
 
 test('CSS includes responsive behavior and motion preferences', () => {
   const css = read('styles.css');
+  const html = read('index.html');
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /@media\(max-width:600px\)/);
   assert.match(css, /skeleton-shimmer/);
