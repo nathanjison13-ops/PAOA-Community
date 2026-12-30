@@ -31,13 +31,17 @@ test('homepage has unique IDs and all redesign sections', () => {
 
 test('the site uses a black and amber ASCII terminal palette', () => {
   const css = read('styles.css');
-  assert.match(css, /--terminal-bg:#090806/i);
-  assert.match(css, /--terminal-amber:#c18a45/i);
-  assert.match(css, /--terminal-bright:#ffc16b/i);
+  assert.match(css, /--terminal-bg:#0A0907/i);
+  assert.match(css, /--terminal-amber:#BD8950/i);
+  assert.match(css, /--terminal-bright:#E9BD78/i);
   assert.match(css, /background-size:24px 24px/);
   assert.match(css, /repeating-linear-gradient\(to bottom/i);
   assert.match(css, /\.site-header\s*\{[^}]*position:fixed!important/);
   assert.match(css, /main\s*\{[^}]*padding-left:86px/);
+  assert.match(css, /\.hero\s*\{[^}]*padding-left:0/);
+  assert.match(css, /\.terminal-window\s*\{[^}]*inset 0 1px 0/);
+  assert.match(css, /\.feature-card,.value-card\s*\{[^}]*linear-gradient/);
+  assert.match(css, /\.ticker-band\s*\{/);
 });
 
 test('all icons use one accessible inline SVG system', () => {
@@ -89,8 +93,8 @@ test('support and accent colors meet readable contrast targets', () => {
     const values = [linear(a), linear(b)].sort((x, y) => y - x);
     return (values[0] + 0.05) / (values[1] + 0.05);
   };
-  assert.ok(contrast('#DFC49C', '#090806') >= 4.5, 'terminal text should meet WCAG AA');
-  assert.ok(contrast('#FFC16B', '#090806') >= 4.5, 'bright amber highlights should meet WCAG AA');
+  assert.ok(contrast('#E2D0B1', '#0A0907') >= 4.5, 'terminal text should meet WCAG AA');
+  assert.ok(contrast('#E9BD78', '#0A0907') >= 4.5, 'bright amber highlights should meet WCAG AA');
 });
 
 test('JavaScript parses without syntax errors', () => {
