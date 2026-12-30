@@ -19,24 +19,34 @@ function contrastRatio(hexA, hexB) {
   return (values[0] + .05) / (values[1] + .05);
 }
 
-test('homepage has unique IDs and the intended product sections', () => {
+test('homepage has a specific product message and working visitor paths', () => {
   const html = read('index.html');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'HTML must not contain duplicate IDs');
-  for (const id of ['siteHeader', 'heroTitle', 'heroArt', 'features', 'system', 'explodedTitle', 'explodedStack', 'preview', 'workflow', 'community', 'faq', 'discordHeader', 'discordMobile', 'discordHero', 'discordCommunity', 'discordFooter', 'notice']) {
-    assert.ok(ids.includes(id), `missing required element #${id}`);
+  for (const id of ['siteHeader', 'heroTitle', 'heroArt', 'features', 'system', 'explodedTitle', 'explodedStack', 'preview', 'workflow', 'community', 'faq']) {
+    assert.ok(ids.includes(id), 'missing required element #' + id);
   }
   assert.ok(ids.indexOf('faq') < ids.indexOf('year'), 'footer should follow the FAQ');
-  assert.match(html, /A sharper workflow\.<br><em>Inside Acode\.<\/em>/);
-  assert.match(html, /6 × 6 PX TAB STATUS INDICATOR/);
-  assert.match(html, /This is an illustrative interface preview/);
+  assert.ok(ids.indexOf('system') < ids.indexOf('features'), 'overview should appear before feature details');
+  assert.match(html, /Stay in Acode\.<br><em>Catch the small stuff\.<\/em>/);
+  assert.match(html, /PAOA adds spelling checks, lightweight file diagnostics/);
+  assert.match(html, /ILLUSTRATIVE OVERVIEW · NOT A SCREENSHOT/);
+  assert.match(html, /does not currently host a public plugin ZIP/);
   assert.match(html, /PAOA does not bundle compilers/);
+  assert.doesNotMatch(html, /invite-trigger|aria-disabled="true"|discord/i);
   assert.doesNotMatch(html, /buy.?me.?a.?coffee|coffeeLink|support tier|donate/i);
   assert.doesNotMatch(html, /100,000\+|trusted by|used by thousands|customer logos/i);
-  assert.equal((html.match(/class="exploded-layer /g) || []).length, 6, 'exploded view must show six real product layers');
-  assert.equal((html.match(/data-layer-target="/g) || []).length, 6, 'each exploded layer must have an inspector control');
-  assert.match(html, /KEEP YOUR EDITOR\. ADD THE DETAILS\./);
-  assert.match(html, /ACODE REMAINS THE BASE/);
+  assert.equal((html.match(/class="exploded-layer /g) || []).length, 6, 'exploded view must show six product layers');
+  assert.equal((html.match(/data-layer-target="/g) || []).length, 6, 'each layer must have an inspector control');
+  const anchors = [...html.matchAll(/<a\b([^>]*)>/g)].map(match => match[1]);
+  for (const attrs of anchors) assert.match(attrs, /\bhref=/, 'every anchor must have a destination');
+});
+
+test('installation and product documentation point to official resources', () => {
+  const html = read('index.html');
+  assert.match(html, /https:\/\/docs\.acode\.app\/docs\/getting-started\/intro/);
+  assert.match(html, /SETTINGS → PLUGINS → \+ → LOCAL/);
+  assert.match(html, /Where can I download PAOA/);
 });
 
 test('the palette contains two primary and five supporting colors with readable text', () => {
@@ -63,12 +73,6 @@ test('CSS is responsive, reduced-motion aware and avoids perpetual decorative mo
   assert.match(css, /transform:\s*translateY\(18px\)/);
   assert.doesNotMatch(css, /infinite\s+(?:linear|ease|alternate)/i);
   assert.match(css, /\.diagnostic-dot\s*\{[^}]*width:\s*6px[^}]*height:\s*6px[^}]*border-radius:\s*50%/s);
-});
-
-test('config contains only the Discord destination', () => {
-  const config = read('config.js');
-  assert.match(config, /discordInvite/);
-  assert.doesNotMatch(config, /buyMeACoffee|buy.?me.?a.?coffee/i);
 });
 
 test('JavaScript parses without syntax errors', () => {
@@ -121,32 +125,28 @@ function fakeElement(initial = {}) {
   };
 }
 
-function bootSite(config = {}, options = {}) {
+function bootSite(options = {}) {
   const menuToggle = fakeElement({ attributes: { 'aria-expanded': 'false' } });
   const mobileNav = fakeElement({ hidden: true });
-  const notice = fakeElement();
   const progress = fakeElement();
   const header = fakeElement();
   const body = fakeElement();
   const year = fakeElement();
-  const discordIds = ['discordHeader', 'discordMobile', 'discordHero', 'discordCommunity', 'discordFooter'];
-  const invites = discordIds.map(id => fakeElement({ id }));
   const tabs = ['diagnostics', 'spelling', 'themes'].map(name => fakeElement({
     dataset: { previewTab: name }, attributes: { 'aria-selected': String(name === 'diagnostics') }
   }));
   const panels = ['diagnostics', 'spelling', 'themes'].map(name => fakeElement({
     dataset: { previewPanel: name }, hidden: name !== 'diagnostics'
   }));
-  const elements = { menuToggle, mobileNav, notice, scrollProgress: progress, siteHeader: header, year };
+  const elements = { menuToggle, mobileNav, scrollProgress: progress, siteHeader: header, year };
   const documentListeners = Object.create(null);
   const windowListeners = Object.create(null);
   const document = {
     hidden: false,
     body,
     documentElement: { scrollHeight: 2000 },
-    getElementById(id) { return elements[id] || invites.find(item => item.id === id) || null; },
+    getElementById(id) { return elements[id] || null; },
     querySelectorAll(selector) {
-      if (selector === '.invite-trigger') return invites;
       if (selector === '[data-preview-tab]') return tabs;
       if (selector === '[data-preview-panel]') return panels;
       if (selector === '.reveal') return [];
@@ -161,7 +161,6 @@ function bootSite(config = {}, options = {}) {
     unobserve() {}
   }
   const window = {
-    PAOA_CONFIG: config,
     innerWidth: 390,
     innerHeight: 800,
     scrollY: 0,
@@ -176,36 +175,8 @@ function bootSite(config = {}, options = {}) {
     window, document, URL, Date, String, Promise,
     IntersectionObserver: window.IntersectionObserver
   }, { filename: 'script.js' });
-  return { elements, invites, tabs, panels, document, window, documentListeners, windowListeners };
+  return { elements, tabs, panels, document, window, documentListeners, windowListeners };
 }
-
-test('unconfigured Discord links are disabled and explain the missing invite', () => {
-  const { invites } = bootSite();
-  for (const link of invites) {
-    assert.equal(link.href, undefined);
-    assert.equal(link.attributes['aria-disabled'], 'true');
-    assert.equal(link.attributes.role, 'button');
-    assert.equal(link.dispatch('click').defaultPrevented, true);
-  }
-});
-
-test('valid Discord invite becomes a secure external link', () => {
-  const { invites } = bootSite({ discordInvite: 'https://discord.gg/paoa-community' });
-  for (const link of invites) {
-    assert.equal(link.href, 'https://discord.gg/paoa-community');
-    assert.equal(link.target, '_blank');
-    assert.equal(link.rel, 'noopener noreferrer');
-    assert.equal(link.attributes['aria-disabled'], undefined);
-  }
-});
-
-test('unsafe Discord URLs are rejected', () => {
-  for (const invite of ['javascript:alert(1)', 'http://discord.gg/example', 'https://example.com/invite/test']) {
-    const { invites } = bootSite({ discordInvite: invite });
-    assert.equal(invites[0].href, undefined);
-    assert.equal(invites[0].attributes['aria-disabled'], 'true');
-  }
-});
 
 test('preview tabs switch panels and support arrow-key focus', () => {
   const { tabs, panels } = bootSite();
