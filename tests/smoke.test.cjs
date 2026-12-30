@@ -22,7 +22,7 @@ test('homepage has unique IDs and all redesign sections', () => {
   assert.match(html, /data-theme="blue"/);
   assert.match(html, /class="skeleton-screen"/);
   assert.doesNotMatch(html, /compareSlider|pixel-section|hero-wordmark/);
-  assert.ok(html.includes('class="ascii-terminal"'), 'hero must use the ASCII terminal illustration');
+  assert.ok(html.includes('class="hero-art ascii-terminal"'), 'hero must use the ASCII terminal illustration');
   assert.ok(html.includes('class="terminal-ascii-hero"'), 'hero must contain the ASCII workspace artwork');
   assert.ok(html.includes('class="terminal-window"'), 'hero must frame the artwork as a terminal window');
   assert.ok(html.includes('class="nav-glyph"'), 'navigation must use the compact VS Code-style left rail');
