@@ -27,6 +27,8 @@ test('homepage has unique IDs and all redesign sections', () => {
   assert.ok(html.includes('class="terminal-window"'), 'hero must frame the artwork as a terminal window');
   assert.ok(html.includes('class="pixel-computer"'), 'hero must include a pixel-art computer');
   assert.ok(html.includes('class="terminal-pixel-panel"'), 'pixel art must sit inside the terminal composition');
+  assert.ok(html.includes('class="frontier-art"'), 'hero must include premium signal schematic');
+  assert.ok(html.includes('class="frontier-schematic"'), 'frontier artwork must use inline schematic');
   assert.ok(html.includes('class="nav-glyph"'), 'navigation must use the compact VS Code-style left rail');
   assert.doesNotMatch(html, /class="plugin-window|class="plugin-tools|class="plugin-art|class="art-orbit|class="art-letter|class="art-shape/, 'remove the previous editor mockup and orbit artwork');
 });
@@ -83,6 +85,10 @@ test('CSS includes responsive behavior and motion preferences', () => {
   assert.match(css, /@keyframes pixel-computer-float/);
   assert.match(css, /@keyframes pixel-screen-scan/);
   assert.match(css, /@keyframes pixel-glass-glide/);
+  assert.match(css, /@keyframes signal-flow/);
+  assert.match(css, /@keyframes signal-node-live/);
+  assert.match(css, /@keyframes signal-core-beat/);
+  assert.match(css, /\.frontier-art/);
   assert.match(css, /body\.page-hidden \.pixel-computer/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.pixel-computer/);
   assert.match(css, /\.feature-card::before/);
